@@ -1,0 +1,171 @@
+/* NEXORA Netflix-Style Cinematic Intro Overlay */
+html.nx-intro-pending,
+html.nx-intro-pending body {
+  background: #000 !important;
+  overflow: hidden !important;
+}
+html.nx-intro-pending body > :not(.nx-netflix-intro) {
+  visibility: hidden !important;
+  opacity: 0 !important;
+}
+
+.nx-netflix-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #000;
+  opacity: 1;
+  transition: opacity 550ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.nx-netflix-intro.is-exiting {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Vertical cinematic mint ribbon beams */
+.nx-nf-beams {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  animation: nxBeamsReveal 2.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.nx-nf-beam {
+  position: absolute;
+  top: -10%;
+  bottom: -10%;
+  width: 6px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, transparent 0%, #62E99A 28%, #C2FFD2 50%, #006D3D 74%, transparent 100%);
+  filter: blur(2px);
+  opacity: 0.7;
+}
+.nx-nf-beam-1 { left: 22%; animation: nxBeamSpreadL 2.8s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.nx-nf-beam-2 { left: 50%; width: 10px; opacity: 0.9; filter: blur(4px); }
+.nx-nf-beam-3 { right: 22%; animation: nxBeamSpreadR 2.8s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+/* Ambient spotlight behind wordmark */
+.nx-nf-glow {
+  position: absolute;
+  width: min(86vw, 760px);
+  height: min(44vh, 360px);
+  border-radius: 9999px;
+  background: radial-gradient(ellipse at center, rgba(98, 233, 154, 0.28) 0%, rgba(0, 109, 61, 0.12) 45%, transparent 72%);
+  filter: blur(28px);
+  opacity: 0;
+  animation: nxGlowPulse 3.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Main NEXORA wordmark */
+.nx-nf-stage {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  animation: nxCameraZoom 3.25s cubic-bezier(0.2, 0.85, 0.25, 1) forwards;
+}
+
+.nx-nf-word {
+  display: flex;
+  align-items: center;
+  gap: clamp(4px, 1.2vw, 14px);
+  font-family: "Inter", sans-serif;
+  font-size: clamp(48px, 11vw, 132px);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  user-select: none;
+}
+
+.nx-nf-letter {
+  display: inline-block;
+  background: linear-gradient(180deg, #E8FFF0 0%, #62E99A 46%, #00A15A 82%, #005830 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 22px rgba(98, 233, 154, 0.45));
+  opacity: 0;
+  transform: scale(1.35) translateY(10px);
+  animation: nxLetterSlam 680ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.nx-nf-sub {
+  font-family: "Source Code Pro", monospace;
+  font-size: clamp(11px, 1.6vw, 15px);
+  letter-spacing: 0.38em;
+  text-transform: uppercase;
+  color: rgba(194, 255, 210, 0.78);
+  opacity: 0;
+  transform: translateY(12px);
+  animation: nxSubFade 750ms cubic-bezier(0.16, 1, 0.3, 1) 1.05s forwards;
+}
+
+.nx-skip-btn {
+  position: absolute;
+  bottom: 24px;
+  right: 28px;
+  z-index: 10;
+  padding: 8px 16px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(16, 19, 19, 0.72);
+  color: #e8eceb;
+  font-family: "Source Code Pro", monospace;
+  font-size: 12px;
+  cursor: pointer;
+  transition: border-color 180ms ease, color 180ms ease;
+}
+.nx-skip-btn:hover {
+  border-color: #62E99A;
+  color: #62E99A;
+}
+
+@keyframes nxLetterSlam {
+  0% { opacity: 0; transform: scale(1.38) translateY(10px); filter: blur(6px) drop-shadow(0 0 36px rgba(98, 233, 154, 0.9)); }
+  60% { opacity: 1; transform: scale(0.97) translateY(0); filter: blur(0) drop-shadow(0 0 26px rgba(98, 233, 154, 0.65)); }
+  100% { opacity: 1; transform: scale(1) translateY(0); filter: blur(0) drop-shadow(0 0 20px rgba(98, 233, 154, 0.42)); }
+}
+
+@keyframes nxSubFade {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes nxGlowPulse {
+  0% { opacity: 0; transform: scale(0.7); }
+  30% { opacity: 0.95; transform: scale(1.05); }
+  72% { opacity: 0.85; transform: scale(1.12); }
+  100% { opacity: 0; transform: scale(1.45); }
+}
+
+@keyframes nxBeamsReveal {
+  0% { opacity: 0; transform: scaleY(0.2); }
+  25% { opacity: 0.9; transform: scaleY(1); }
+  65% { opacity: 0.7; transform: scaleX(1.35) scaleY(1); }
+  100% { opacity: 0; transform: scaleX(2.4) scaleY(1.1); }
+}
+
+@keyframes nxBeamSpreadL {
+  from { transform: translateX(12vw); }
+  to { transform: translateX(-28vw); }
+}
+@keyframes nxBeamSpreadR {
+  from { transform: translateX(-12vw); }
+  to { transform: translateX(28vw); }
+}
+
+@keyframes nxCameraZoom {
+  0% { transform: scale(0.92); opacity: 1; }
+  68% { transform: scale(1.04); opacity: 1; }
+  100% { transform: scale(2.8); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nx-netflix-intro { display: none !important; }
+}

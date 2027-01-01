@@ -1,0 +1,1248 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXORA — See What&#39;s Next.</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'mint-accent': '#62E99A',
+        'on-mint-accent': '#00210F',
+        'mint-tint': '#C2FFD2',
+        'on-mint-tint': '#00210F',
+        'mint-deep': '#006D3D',
+        'danger': '#BA1A1A',
+        'on-danger': '#FFFFFF',
+        'danger-tint': '#FFDAD6',
+        'on-danger-tint': '#410002',
+        'light-surface': '#F4F5F5',
+        'light-on-surface': '#17191B',
+        'light-surface-card': '#FFFFFF',
+        'light-on-surface-card': '#17191B',
+        'light-surface-subtle': '#F0F1F1',
+        'light-on-surface-subtle': '#17191B',
+        'light-border': '#E7E9E9',
+        'light-primary': '#17191B',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#F0F1F1',
+        'light-on-secondary': '#17191B',
+        'light-on-surface-variant': '#5C5F5F',
+        'light-muted': '#929797',
+        'light-contrast-card': '#17191B',
+        'light-on-contrast-card': '#F3F5F4',
+        'dark-surface': '#101313',
+        'dark-on-surface': '#F3F5F4',
+        'dark-surface-card': '#1B2020',
+        'dark-on-surface-card': '#F3F5F4',
+        'dark-surface-subtle': '#222828',
+        'dark-on-surface-subtle': '#F3F5F4',
+        'dark-border': '#303836',
+        'dark-primary': '#F3F5F4',
+        'dark-on-primary': '#101313',
+        'dark-secondary': '#27332A',
+        'dark-on-secondary': '#F3F5F4',
+        'dark-on-surface-variant': '#A2AAA7',
+        'dark-muted': '#A2AAA7',
+        'dark-contrast-card': '#101313',
+        'dark-on-contrast-card': '#F3F5F4',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+        'section': '40px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-1.2px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.8px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'card-enter': '280ms',
+        'chart-draw': '600ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-enter': '0ms',
+        'chart-draw': '80ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'card-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'chart-draw': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes nexoraEnter {
+      from { opacity: 0.96; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes plateSlideIn {
+      from { opacity: 0.96; transform: translateX(16px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes pulseBeacon {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.45; }
+    }
+    @keyframes drawCurve {
+      from { stroke-dashoffset: 620; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes skillFadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes orbitSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .animate-enter { animation: nexoraEnter 340ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+    .animate-plate { animation: plateSlideIn 420ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+    .animate-marquee { display: flex; width: max-content; animation: marqueeScroll 32s linear infinite; }
+    .marquee-wrap:hover .animate-marquee { animation-play-state: paused; }
+    .animate-beacon { animation: pulseBeacon 2.2s ease-in-out infinite; }
+    .animate-curve { stroke-dasharray: 620; animation: drawCurve 750ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+    .animate-skill-swap { animation: skillFadeUp 320ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+    .animate-orbit-slow { animation: orbitSpin 16s linear infinite; transform-origin: center; }
+    html { scroll-snap-type: y proximity; }
+    .page-card { scroll-snap-align: start; scroll-margin-top: 5.5rem; }
+    @keyframes cardPopup {
+      0% { transform: translateY(10px) scale(0.986); box-shadow: 0 0 0 0 rgba(98, 233, 154, 0); }
+      40% { transform: translateY(-2px) scale(1.004); box-shadow: 0 0 0 2px rgba(98, 233, 154, 0.55); }
+      100% { transform: translateY(0) scale(1); box-shadow: 0 0 0 0 rgba(98, 233, 154, 0); }
+    }
+    .is-card-popup {
+      animation: cardPopup 480ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+    #card-rail-nav {
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: border-color 200ms ease, transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    #card-rail-nav.is-scrubbing {
+      cursor: grabbing;
+      border-color: #62E99A;
+      transform: translateY(-50%) scale(1.03);
+    }
+    .rail-dot {
+      transition: transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1), background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+    }
+    .rail-dot:hover {
+      transform: scale(1.16) translateY(-1px);
+    }
+    .rail-dot[aria-current="true"] {
+      transform: scale(1.08);
+    }
+    #card-rail-nav.is-scrubbing .rail-dot[aria-current="true"] {
+      transform: scale(1.22);
+    }
+    .rail-tooltip {
+      opacity: 0;
+      transform: translateX(8px) scale(0.9);
+      transition: opacity 200ms ease, transform 240ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .rail-dot:hover .rail-tooltip,
+    .rail-dot:focus-visible .rail-tooltip,
+    #card-rail-nav.is-scrubbing .rail-dot[aria-current="true"] .rail-tooltip {
+      opacity: 1;
+      transform: translateX(0) scale(1);
+    }
+    .hero-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(98, 233, 154, 0.09) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(98, 233, 154, 0.09) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+    .dark .hero-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(98, 233, 154, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(98, 233, 154, 0.06) 1px, transparent 1px);
+    }
+    .arc-stage {
+      position: relative;
+      width: 100%;
+      height: 390px;
+      overflow: hidden;
+      touch-action: pan-y;
+      cursor: grab;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .arc-stage.is-dragging {
+      cursor: grabbing;
+    }
+    .arc-stage .role-card {
+      position: absolute;
+      left: 50%;
+      top: 22px;
+      width: min(82vw, 340px);
+      margin-left: calc(min(82vw, 340px) / -2);
+      will-change: transform, opacity;
+      transform-origin: center center;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    @media (min-width: 768px) {
+      .arc-stage { height: 400px; }
+      .arc-stage .role-card {
+        width: 360px;
+        margin-left: -180px;
+      }
+    }
+    .plate-bar-fill { transition: width 700ms cubic-bezier(0.16, 1, 0.3, 1); }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto !important; scroll-snap-type: none !important; }
+      .animate-enter, .animate-plate, .animate-marquee, .animate-beacon, .animate-curve, .animate-skill-swap, .animate-orbit-slow, .is-card-popup {
+        animation: none !important; opacity: 1 !important; transform: none !important; stroke-dashoffset: 0 !important;
+      }
+      .plate-bar-fill, .rail-dot, .rail-tooltip { transition: none !important; transform: none !important; }
+    }
+  </style>
+  <link rel="stylesheet" href="/enhancements.css">
+  <link rel="stylesheet" href="/lottery-intro.css">
+  <script>
+    try {
+      if (sessionStorage.getItem('nexora-lottery-played') !== '1' && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+        document.documentElement.classList.add('nx-intro-pending');
+      }
+    } catch (e) {}
+  </script>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-mint-accent selection:text-on-mint-accent transition-colors duration-state-change">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Floating Editorial Top Navigation (No Dashboard Sidebar) -->
+    <header class="sticky top-0 z-30 bg-light-surface dark:bg-dark-surface border-b border-light-border dark:border-dark-border transition-colors duration-state-change">
+      <div class="max-w-[1320px] mx-auto px-lg lg:px-2xl h-16 flex items-center justify-between gap-lg">
+        <a href="#top" class="flex items-center gap-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint-accent rounded">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="shrink-0">
+            <rect x="2" y="2" width="20" height="20" rx="5" class="fill-light-primary dark:fill-dark-primary"></rect>
+            <path d="M7.5 16.5V7.5L13.5 13.5V7.5" stroke="#62E99A" stroke-width="2" stroke-linecap="square"></path>
+            <circle cx="16.5" cy="15.5" r="1.5" fill="#62E99A"></circle>
+          </svg>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md tracking-tight leading-none" data-design-text-token="title-md">NEXORA</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant leading-none mt-xs" data-design-text-token="label-sm">See What&#39;s Next.</span>
+          </div>
+        </a>
+
+        <nav aria-label="Primary sections" class="hidden lg:flex items-center gap-xl">
+          <a href="#roles-stage" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">Roles</a>
+          <a href="#compare-page" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">Compare</a>
+          <a href="#forecast-story" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">Trends &amp; Forecast</a>
+          <a href="#skills-engineering" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">Skills &amp; Stack</a>
+          <a href="#sector-career" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">Industries &amp; Career</a>
+          <a href="#reports-about" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">Reports</a>
+        </nav>
+
+        <div class="flex items-center gap-sm shrink-0">
+          <button id="sound-toggle-btn" type="button" aria-label="Toggle sound" aria-pressed="true" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-card dark:bg-dark-surface-card text-light-on-surface dark:text-dark-on-surface border border-light-border dark:border-dark-border transition-all duration-state-change hover:border-mint-accent">
+            <span id="sound-icon" class="material-symbols-outlined text-body-md text-mint-deep dark:text-mint-accent" aria-hidden="true">volume_up</span>
+          </button>
+          <button id="theme-toggle-btn" type="button" aria-label="Switch color theme" class="inline-flex items-center justify-center gap-xs h-9 px-md rounded-full bg-light-surface-card dark:bg-dark-surface-card text-light-on-surface dark:text-dark-on-surface border border-light-border dark:border-dark-border transition-all duration-state-change hover:border-mint-accent">
+            <span id="theme-icon" class="material-symbols-outlined text-body-md" aria-hidden="true">dark_mode</span>
+            <span id="theme-label" class="font-label text-label-sm" data-design-text-token="label-sm">Dark</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Floating Card-Page Progress Rail -->
+    <nav id="card-rail-nav" aria-label="Card pages" class="hidden lg:flex fixed right-4 xl:right-6 top-1/2 -translate-y-1/2 z-30 flex-col items-center gap-xs p-xs rounded-full bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border">
+      <button id="rail-prev-btn" type="button" aria-label="Scroll to previous card" title="Previous Card" class="w-8 h-7 rounded-full flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:scale-110 transition-transform duration-state-change">
+        <span class="material-symbols-outlined text-body-sm" aria-hidden="true">keyboard_arrow_up</span>
+      </button>
+      <a href="#page-1" data-page="page-1" title="01 · Overview &amp; Search" aria-current="true" class="rail-dot relative w-8 h-8 rounded-full flex items-center justify-center font-mono text-mono-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary"><span aria-hidden="true">01</span><span class="rail-tooltip pointer-events-none absolute right-10 whitespace-nowrap px-sm py-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm">Overview</span></a>
+      <a href="#roles-stage" data-page="roles-stage" title="02 · Roles Explorer" class="rail-dot relative w-8 h-8 rounded-full flex items-center justify-center font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface"><span aria-hidden="true">02</span><span class="rail-tooltip pointer-events-none absolute right-10 whitespace-nowrap px-sm py-xs rounded-full bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border text-light-on-surface dark:text-dark-on-surface font-label text-label-sm">Roles</span></a>
+      <a href="#compare-page" data-page="compare-page" title="03 · Compare Roles" class="rail-dot relative w-8 h-8 rounded-full flex items-center justify-center font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface"><span aria-hidden="true">03</span><span class="rail-tooltip pointer-events-none absolute right-10 whitespace-nowrap px-sm py-xs rounded-full bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border text-light-on-surface dark:text-dark-on-surface font-label text-label-sm">Compare</span></a>
+      <a href="#forecast-story" data-page="forecast-story" title="04 · Trends &amp; Forecast" class="rail-dot relative w-8 h-8 rounded-full flex items-center justify-center font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface"><span aria-hidden="true">04</span><span class="rail-tooltip pointer-events-none absolute right-10 whitespace-nowrap px-sm py-xs rounded-full bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border text-light-on-surface dark:text-dark-on-surface font-label text-label-sm">Trends</span></a>
+      <a href="#skills-engineering" data-page="skills-engineering" title="05 · Skills &amp; Stack" class="rail-dot relative w-8 h-8 rounded-full flex items-center justify-center font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface"><span aria-hidden="true">05</span><span class="rail-tooltip pointer-events-none absolute right-10 whitespace-nowrap px-sm py-xs rounded-full bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border text-light-on-surface dark:text-dark-on-surface font-label text-label-sm">Skills</span></a>
+      <a href="#sector-career" data-page="sector-career" title="06 · Industries &amp; Career" class="rail-dot relative w-8 h-8 rounded-full flex items-center justify-center font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface"><span aria-hidden="true">06</span><span class="rail-tooltip pointer-events-none absolute right-10 whitespace-nowrap px-sm py-xs rounded-full bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border text-light-on-surface dark:text-dark-on-surface font-label text-label-sm">Industries</span></a>
+      <a href="#reports-about" data-page="reports-about" title="07 · Reports &amp; Methodology" class="rail-dot relative w-8 h-8 rounded-full flex items-center justify-center font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface"><span aria-hidden="true">07</span><span class="rail-tooltip pointer-events-none absolute right-10 whitespace-nowrap px-sm py-xs rounded-full bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border text-light-on-surface dark:text-dark-on-surface font-label text-label-sm">Reports</span></a>
+      <button id="rail-next-btn" type="button" aria-label="Scroll to next card" title="Next Card" class="w-8 h-7 rounded-full flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:scale-110 transition-transform duration-state-change">
+        <span class="material-symbols-outlined text-body-sm" aria-hidden="true">keyboard_arrow_down</span>
+      </button>
+    </nav>
+
+    <main id="top" class="flex-1 max-w-[1320px] w-full mx-auto px-lg lg:px-2xl py-2xl flex flex-col gap-2xl">
+      <!-- CARD PAGE 01: Kinetic Editorial Hero + Live Stream -->
+      <section id="page-1" class="page-card hero-grid-bg relative rounded-xl border border-light-border dark:border-dark-border bg-light-surface-card dark:bg-dark-surface-card overflow-hidden flex flex-col justify-between animate-enter">
+        <canvas id="hero-field-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-0" aria-hidden="true"></canvas>
+        <div class="relative z-10 px-xl lg:px-3xl pt-xl flex items-center justify-between gap-md">
+          <span class="font-mono text-mono-sm text-mint-deep dark:text-mint-accent" data-design-text-token="mono-sm">PAGE 01 / 07 · OVERVIEW &amp; SEARCH</span>
+          <a href="#roles-stage" class="inline-flex items-center gap-xs font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+            <span>Next Card</span>
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">south</span>
+          </a>
+        </div>
+
+        <div class="relative z-10 px-xl lg:px-3xl py-2xl grid grid-cols-1 lg:grid-cols-12 gap-2xl items-center">
+          <!-- Left: Kinetic Headline, Live Rotating Skill Ticker & Spotlight Search -->
+          <div class="lg:col-span-7 flex flex-col gap-xl">
+            <div class="flex items-center gap-sm flex-wrap">
+              <span class="px-md py-xs rounded-full bg-mint-tint text-on-mint-tint font-label text-label-sm" data-design-text-token="label-sm">Open Tech Career Intelligence</span>
+              <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">
+                <span class="w-1.5 h-1.5 rounded-full bg-mint-accent animate-beacon"></span>
+                <span>Pulling Now:</span>
+                <strong id="hero-rotating-skill" class="text-mint-deep dark:text-mint-accent animate-skill-swap">AI Systems</strong>
+              </span>
+            </div>
+            <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface dark:text-dark-on-surface tracking-tight text-balance" data-design-text-token="display-lg">
+              See What&#39;s Next.<br>
+              <span class="bg-gradient-to-r from-mint-deep to-mint-accent dark:from-mint-accent dark:to-mint-tint bg-clip-text text-transparent">Before It Happens.</span>
+            </h1>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-2xl text-pretty" data-design-text-token="body-md">
+              Decode the future of careers, explore evolving job markets and discover where opportunities are heading.
+            </p>
+            <div class="flex flex-wrap items-center gap-md">
+              <a href="#roles-stage" class="inline-flex items-center gap-sm px-xl py-md rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md transition-transform duration-state-change hover:-translate-y-0.5" data-design-text-token="label-md">
+                <span>Explore Intelligence</span>
+                <span class="material-symbols-outlined text-body-md text-mint-accent dark:text-mint-deep" aria-hidden="true">south</span>
+              </a>
+              <a href="#forecast-story" class="inline-flex items-center gap-sm px-xl py-md rounded-full bg-light-surface-card dark:bg-dark-surface-card text-light-on-surface dark:text-dark-on-surface border border-light-border dark:border-dark-border hover:border-mint-accent font-label text-label-md transition-all duration-state-change hover:-translate-y-0.5" data-design-text-token="label-md">
+                <span>Discover Market Trends</span>
+                <span class="material-symbols-outlined text-body-md text-mint-deep dark:text-mint-accent" aria-hidden="true">trending_up</span>
+              </a>
+            </div>
+
+            <!-- Spotlight Search Bar + Quick Pills -->
+            <div class="relative bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-xl p-md lg:p-lg flex flex-col md:flex-row items-stretch md:items-center gap-md transition-colors duration-state-change">
+              <div class="flex-1 flex items-center gap-sm px-sm">
+                <span class="material-symbols-outlined text-title-md text-mint-deep dark:text-mint-accent" aria-hidden="true">search</span>
+                <input id="hero-search-input" type="search" autocomplete="off" aria-label="Search roles, skills, or technologies" placeholder="Try &#34;AI Systems&#34;, &#34;Rust&#34;, &#34;Security&#34;, or &#34;Full-Stack&#34;..." class="w-full bg-transparent border-0 p-xs font-body text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:ring-0">
+              </div>
+              <div class="flex items-center gap-xs flex-wrap">
+                <button type="button" data-quick="AI" class="quick-chip px-md py-xs rounded-full bg-light-surface-subtle dark:bg-dark-surface-subtle hover:bg-mint-tint hover:text-on-mint-tint font-label text-label-sm transition-colors duration-state-change">AI Systems</button>
+                <button type="button" data-quick="Rust" class="quick-chip px-md py-xs rounded-full bg-light-surface-subtle dark:bg-dark-surface-subtle hover:bg-mint-tint hover:text-on-mint-tint font-label text-label-sm transition-colors duration-state-change">Rust</button>
+                <button type="button" data-quick="Security" class="quick-chip px-md py-xs rounded-full bg-light-surface-subtle dark:bg-dark-surface-subtle hover:bg-mint-tint hover:text-on-mint-tint font-label text-label-sm transition-colors duration-state-change">Zero-Trust</button>
+                <a href="#roles-stage" class="px-lg py-sm rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md transition-transform duration-state-change hover:-translate-y-0.5">Explore Roles</a>
+              </div>
+              <div id="hero-search-results" hidden class="absolute left-0 right-0 top-full mt-sm z-40 rounded-xl border border-light-border dark:border-dark-border bg-light-surface-card dark:bg-dark-surface-card shadow-lg overflow-hidden"></div>
+            </div>
+          </div>
+
+          <!-- Right: Interactive Live Signal Pulse & Horizon Curve Card -->
+          <div class="lg:col-span-5 rounded-xl border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface p-lg lg:p-xl flex flex-col gap-md">
+            <div class="flex flex-wrap items-center justify-between gap-sm">
+              <div class="flex items-center gap-xs">
+                <span class="font-mono text-mono-sm text-mint-deep dark:text-mint-accent" data-design-text-token="mono-sm">LIVE PULSE</span>
+                <span id="hero-pulse-prov" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">· Demo</span>
+                <button id="hero-refresh-btn" type="button" title="Refresh live public API data" aria-label="Refresh live public API data" class="inline-flex items-center gap-xs px-sm py-0.5 rounded-full border border-light-border dark:border-dark-border bg-light-surface-card dark:bg-dark-surface-card font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:border-mint-accent transition-colors duration-state-change"><span id="hero-refresh-icon" class="material-symbols-outlined text-body-sm" aria-hidden="true">sync</span></button>
+              </div>
+              <div role="tablist" aria-label="Select forecast horizon" class="inline-flex items-center gap-xs p-xs rounded-full bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border">
+                <button type="button" role="tab" aria-selected="true" data-horizon="2026" class="hero-horizon-btn px-sm py-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-mono text-mono-sm transition-colors duration-state-change">2026</button>
+                <button type="button" role="tab" aria-selected="false" data-horizon="2027" class="hero-horizon-btn px-sm py-xs rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-mono text-mono-sm transition-colors duration-state-change">2027</button>
+                <button type="button" role="tab" aria-selected="false" data-horizon="2030" class="hero-horizon-btn px-sm py-xs rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-mono text-mono-sm transition-colors duration-state-change">2030</button>
+              </div>
+            </div>
+
+            <!-- Animated Trajectory Curve -->
+            <div class="rounded-lg border border-light-border dark:border-dark-border bg-light-surface-card dark:bg-dark-surface-card p-md relative">
+              <div id="hero-curve-tooltip" hidden class="nx-tooltip px-sm py-xs rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-mono text-mono-sm shadow-sm"></div>
+              <svg id="hero-pulse-svg" viewBox="0 0 320 120" class="w-full h-28 overflow-visible cursor-crosshair" role="img" aria-label="Animated market momentum curve">
+                <line x1="0" y1="30" x2="320" y2="30" class="stroke-light-border dark:stroke-dark-border" stroke-dasharray="3 3"></line>
+                <line x1="0" y1="60" x2="320" y2="60" class="stroke-light-border dark:stroke-dark-border" stroke-dasharray="3 3"></line>
+                <line x1="0" y1="90" x2="320" y2="90" class="stroke-light-border dark:stroke-dark-border" stroke-dasharray="3 3"></line>
+                <circle cx="288" cy="24" r="14" stroke="#62E99A" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="4 4" class="animate-orbit-slow" style="transform-box: fill-box; transform-origin: center;"></circle>
+                <path id="hero-pulse-curve" class="animate-curve" d="M 10 96 C 72 90, 120 74, 174 56 C 224 40, 256 30, 288 24" fill="none" stroke="#62E99A" stroke-width="3" stroke-linecap="round"></path>
+                <circle id="hero-pulse-dot" cx="288" cy="24" r="5" fill="#62E99A"></circle>
+              </svg>
+            </div>
+
+            <!-- Live Velocity & Index Readout -->
+            <div class="grid grid-cols-2 gap-sm">
+              <div class="rounded-lg border border-light-border dark:border-dark-border bg-light-surface-card dark:bg-dark-surface-card p-md">
+                <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant block" data-design-text-token="label-sm">Market Velocity</span>
+                <span id="hero-velocity-val" class="font-headline text-headline-md text-mint-deep dark:text-mint-accent tabular-nums" data-design-text-token="headline-md">+28.4%</span>
+              </div>
+              <div class="rounded-lg border border-light-border dark:border-dark-border bg-light-surface-card dark:bg-dark-surface-card p-md">
+                <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant block" data-design-text-token="label-sm">Demand Index</span>
+                <span id="hero-index-val" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="headline-md">94.2 / 100</span>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-sm pt-xs border-t border-light-border dark:border-dark-border font-label text-label-sm">
+              <a id="open-methodology-link" href="#reports-about" class="text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-mint-deep dark:hover:text-mint-accent transition-colors duration-state-change">Security &amp; Zero-Auth →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kinetic Live Tech Stream Marquee -->
+        <div aria-label="Trending technologies stream" class="relative z-10 border-t border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface py-md overflow-hidden marquee-wrap">
+          <div id="marquee-track-root" class="animate-marquee gap-lg items-center">
+            <div class="flex items-center gap-lg shrink-0 px-md">
+              <span class="inline-flex items-center gap-xs font-mono text-mono-sm"><span class="w-2 h-2 rounded-full bg-mint-accent"></span> Artificial Intelligence <strong class="text-mint-deep dark:text-mint-accent">+28.4%</strong></span>
+              <span class="text-light-border dark:text-dark-border">/</span>
+              <span class="inline-flex items-center gap-xs font-mono text-mono-sm">Python &amp; PyTorch <strong class="text-mint-deep dark:text-mint-accent">95 idx</strong></span>
+              <span class="text-light-border dark:text-dark-border">/</span>
+              <span class="inline-flex items-center gap-xs font-mono text-mono-sm">Rust Concurrency <strong class="text-mint-deep dark:text-mint-accent">+19% comp</strong></span>
+              <span class="text-light-border dark:text-dark-border">/</span>
+              <span class="inline-flex items-center gap-xs font-mono text-mono-sm">Kubernetes &amp; eBPF <strong class="text-mint-deep dark:text-mint-accent">89 idx</strong></span>
+              <span class="text-light-border dark:text-dark-border">/</span>
+              <span class="inline-flex items-center gap-xs font-mono text-mono-sm">LLM Evaluation <strong class="text-mint-deep dark:text-mint-accent">41% postings</strong></span>
+              <span class="text-light-border dark:text-dark-border">/</span>
+              <span class="inline-flex items-center gap-xs font-mono text-mono-sm">Cloud Security <strong class="text-mint-deep dark:text-mint-accent">+18.6%</strong></span>
+            </div>
+            <div class="flex items-center gap-lg shrink-0 px-md" aria-hidden="true">
+              <span class="inline-flex items-center gap-xs font-mono text-mono-sm"><span class="w-2 h-2 rounded-full bg-mint-accent"></span> Artificial Intelligence <strong class="text-mint-deep dark:text-mint-accent">+28.4%</strong></span>
+              <span class="text-light-border dark:text-dark-border">/</span>
+              <span class="inline-flex items-center gap-xs font-mono text-mono-sm">Python &amp; PyTorch <strong class="text-mint-deep dark:text-mint-accent">95 idx</strong></span>
+              <span class="text-light-border dark:text-dark-border">/</span>
+              <span class="inline-flex items-center gap-xs font-mono text-mono-sm">Rust Concurrency <strong class="text-mint-deep dark:text-mint-accent">+19% comp</strong></span>
+              <span class="text-light-border dark:text-dark-border">/</span>
+              <span class="inline-flex items-center gap-xs font-mono text-mono-sm">Kubernetes &amp; eBPF <strong class="text-mint-deep dark:text-mint-accent">89 idx</strong></span>
+              <span class="text-light-border dark:text-dark-border">/</span>
+              <span class="inline-flex items-center gap-xs font-mono text-mono-sm">LLM Evaluation <strong class="text-mint-deep dark:text-mint-accent">41% postings</strong></span>
+              <span class="text-light-border dark:text-dark-border">/</span>
+              <span class="inline-flex items-center gap-xs font-mono text-mono-sm">Cloud Security <strong class="text-mint-deep dark:text-mint-accent">+18.6%</strong></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CARD PAGE 02: Interactive Developer & Role Explorer -->
+      <section id="roles-stage" class="page-card rounded-xl border border-light-border dark:border-dark-border bg-light-surface-card dark:bg-dark-surface-card p-xl lg:p-3xl flex flex-col gap-xl">
+        <div class="flex items-center justify-between gap-md pb-md border-b border-light-border dark:border-dark-border">
+          <span class="font-mono text-mono-sm text-mint-deep dark:text-mint-accent" data-design-text-token="mono-sm">PAGE 02 / 07 · DEVELOPER &amp; ROLE ATLAS</span>
+          <a href="#compare-page" class="inline-flex items-center gap-xs font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+            <span>Next Card</span>
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">south</span>
+          </a>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-sm">
+          <div role="tablist" aria-label="Roles views" class="inline-flex flex-wrap items-center gap-xs p-xs rounded-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border">
+            <button type="button" role="tab" data-subtab="roles" data-subidx="0" aria-selected="true" class="px-md py-xs rounded-full font-label text-label-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary transition-colors duration-state-change">01 · Arc Carousel</button>
+            <button type="button" role="tab" data-subtab="roles" data-subidx="1" aria-selected="false" class="px-md py-xs rounded-full font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant transition-colors duration-state-change">02 · Directory Table</button>
+            <button type="button" role="tab" data-subtab="roles" data-subidx="2" aria-selected="false" class="px-md py-xs rounded-full font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant transition-colors duration-state-change">03 · Trajectory Notes</button>
+          </div>
+          <span data-substatus="roles" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Roles Page 01 / 03 · Arc Carousel</span>
+        </div>
+
+        <div data-subpanel="roles" data-subidx="0" class="flex flex-col gap-xl animate-enter">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-md">
+          <div class="flex flex-col gap-xs">
+            <h2 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg">High-Momentum Engineering Roles</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Press, hold, and drag across the arc of role cards, or tap any card to spring it into center focus.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-sm">
+            <div role="tablist" aria-label="Filter roles by domain" class="inline-flex flex-wrap items-center gap-xs p-xs rounded-full bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border">
+              <button type="button" role="tab" data-domain="all" aria-selected="true" class="domain-tab px-md py-xs rounded-full font-label text-label-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary transition-colors duration-state-change">All</button>
+              <button type="button" role="tab" data-domain="AI" aria-selected="false" class="domain-tab px-md py-xs rounded-full font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant transition-colors duration-state-change">AI &amp; ML</button>
+              <button type="button" role="tab" data-domain="Infra" aria-selected="false" class="domain-tab px-md py-xs rounded-full font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant transition-colors duration-state-change">Cloud &amp; Infra</button>
+              <button type="button" role="tab" data-domain="Full-Stack" aria-selected="false" class="domain-tab px-md py-xs rounded-full font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant transition-colors duration-state-change">Full-Stack</button>
+              <button type="button" role="tab" data-domain="Security" aria-selected="false" class="domain-tab px-md py-xs rounded-full font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant transition-colors duration-state-change">Security</button>
+            </div>
+            <div class="inline-flex items-center gap-xs">
+              <button id="plates-prev" type="button" aria-label="Previous role plate" class="w-9 h-9 rounded-full inline-flex items-center justify-center bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border text-light-on-surface dark:text-dark-on-surface hover:border-mint-accent transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_back</span>
+              </button>
+              <button id="plates-next" type="button" aria-label="Next role plate" class="w-9 h-9 rounded-full inline-flex items-center justify-center bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border text-light-on-surface dark:text-dark-on-surface hover:border-mint-accent transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="roles-carousel-wrap" class="relative flex flex-col gap-md">
+          <div id="roles-card-grid" class="arc-stage" tabindex="0" aria-label="Draggable arc carousel of high-momentum engineering role cards">
+            <article class="role-card is-active-plate bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-xl p-xl flex flex-col justify-between gap-lg hover:border-mint-accent" data-role-id="ai-systems" data-domain="AI" data-role-title="AI Systems Engineer" data-domain-label="AI &amp; ML" data-yoy="+28.4%" data-yoy-num="28.4" data-salary="₹1.78 Cr" data-salary-num="212000" data-idx="96" data-halflife="4.2 yrs" data-stack="Python · PyTorch · CUDA · Inference" data-keywords="ai systems engineer python pytorch cuda llm inference">
+              <div class="flex flex-col gap-md">
+                <div class="flex items-center justify-between gap-sm">
+                  <span class="px-sm py-xs rounded-full bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border font-label text-label-sm">AI &amp; ML</span>
+                  <span class="px-sm py-xs rounded-full bg-mint-tint text-on-mint-tint font-mono text-mono-sm tabular-nums">+28.4% YoY</span>
+                </div>
+                <div>
+                  <h3 class="font-title text-title-md" data-design-text-token="title-md">AI Systems Engineer</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-xs">Python · PyTorch · CUDA · Inference</p>
+                </div>
+                <svg viewBox="0 0 240 52" class="w-full h-12" fill="none" aria-hidden="true">
+                  <path d="M4 44 C 48 40, 82 34, 118 24 C 154 14, 194 12, 236 6" stroke="#62E99A" stroke-width="2" stroke-linecap="round" class="animate-curve"></path>
+                </svg>
+                <div class="flex items-center justify-between pt-sm border-t border-light-border dark:border-dark-border">
+                  <span class="font-mono text-mono-sm tabular-nums">₹1.78 Cr median</span>
+                  <span class="font-mono text-mono-sm text-mint-deep dark:text-mint-accent tabular-nums">96 / 100 idx</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-light-surface-card dark:bg-dark-surface-card overflow-hidden">
+                  <div class="plate-bar-fill h-full bg-mint-accent rounded-full" data-target-width="96%" style="width: 96%;"></div>
+                </div>
+              </div>
+              <div class="flex items-center justify-between gap-sm">
+                <button type="button" class="toggle-role-note inline-flex items-center gap-xs font-label text-label-sm text-mint-deep dark:text-mint-accent">
+                  <span>Inspect trajectory</span>
+                  <span class="material-symbols-outlined text-body-sm">arrow_forward</span>
+                </button>
+                <button type="button" class="compare-toggle-btn px-sm py-xs rounded-full border border-mint-accent bg-mint-tint text-on-mint-tint font-label text-label-sm transition-colors duration-state-change" aria-pressed="true">Comparing ✓</button>
+              </div>
+              <p class="role-note hidden font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant pt-sm border-t border-light-border dark:border-dark-border">
+                High demand in low-latency serving, quantization, and deterministic evaluation harnesses.
+              </p>
+            </article>
+
+            <article class="role-card bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-xl p-xl flex flex-col justify-between gap-lg hover:border-mint-accent" style="animation-delay: 60ms;" data-role-id="platform-infra" data-domain="Infra" data-role-title="Platform Infrastructure Engineer" data-domain-label="Cloud &amp; Infra" data-yoy="+15.2%" data-yoy-num="15.2" data-salary="₹1.58 Cr" data-salary-num="188000" data-idx="89" data-halflife="5.1 yrs" data-stack="Go · Kubernetes · Terraform · eBPF" data-keywords="platform infrastructure engineer go kubernetes terraform cloud">
+              <div class="flex flex-col gap-md">
+                <div class="flex items-center justify-between gap-sm">
+                  <span class="px-sm py-xs rounded-full bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border font-label text-label-sm">Cloud &amp; Infra</span>
+                  <span class="px-sm py-xs rounded-full bg-mint-tint text-on-mint-tint font-mono text-mono-sm tabular-nums">+15.2% YoY</span>
+                </div>
+                <div>
+                  <h3 class="font-title text-title-md" data-design-text-token="title-md">Platform Infrastructure Engineer</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-xs">Go · Kubernetes · Terraform · eBPF</p>
+                </div>
+                <svg viewBox="0 0 240 52" class="w-full h-12" fill="none" aria-hidden="true">
+                  <path d="M4 42 C 52 38, 96 32, 134 26 C 174 20, 204 15, 236 11" stroke="#62E99A" stroke-width="2" stroke-linecap="round" class="animate-curve"></path>
+                </svg>
+                <div class="flex items-center justify-between pt-sm border-t border-light-border dark:border-dark-border">
+                  <span class="font-mono text-mono-sm tabular-nums">₹1.58 Cr median</span>
+                  <span class="font-mono text-mono-sm text-mint-deep dark:text-mint-accent tabular-nums">89 / 100 idx</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-light-surface-card dark:bg-dark-surface-card overflow-hidden">
+                  <div class="plate-bar-fill h-full bg-mint-accent rounded-full" data-target-width="89%" style="width: 89%;"></div>
+                </div>
+              </div>
+              <div class="flex items-center justify-between gap-sm">
+                <button type="button" class="toggle-role-note inline-flex items-center gap-xs font-label text-label-sm text-mint-deep dark:text-mint-accent">
+                  <span>Inspect trajectory</span>
+                  <span class="material-symbols-outlined text-body-sm">arrow_forward</span>
+                </button>
+                <button type="button" class="compare-toggle-btn px-sm py-xs rounded-full border border-mint-accent bg-mint-tint text-on-mint-tint font-label text-label-sm transition-colors duration-state-change" aria-pressed="true">Comparing ✓</button>
+              </div>
+              <p class="role-note hidden font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant pt-sm border-t border-light-border dark:border-dark-border">
+                Focused on GPU cluster scheduling, FinOps automation, and internal developer platforms.
+              </p>
+            </article>
+
+            <article class="role-card bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-xl p-xl flex flex-col justify-between gap-lg hover:border-mint-accent" style="animation-delay: 120ms;" data-role-id="cloud-sec" data-domain="Security" data-role-title="Cloud Security Architect" data-domain-label="Security" data-yoy="+18.6%" data-yoy-num="18.6" data-salary="₹1.63 Cr" data-salary-num="194500" data-idx="87" data-halflife="5.4 yrs" data-stack="Zero-Trust · IAM · Rust · Guardrails" data-keywords="cloud security architect zero trust iam rust">
+              <div class="flex flex-col gap-md">
+                <div class="flex items-center justify-between gap-sm">
+                  <span class="px-sm py-xs rounded-full bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border font-label text-label-sm">Security</span>
+                  <span class="px-sm py-xs rounded-full bg-mint-tint text-on-mint-tint font-mono text-mono-sm tabular-nums">+18.6% YoY</span>
+                </div>
+                <div>
+                  <h3 class="font-title text-title-md" data-design-text-token="title-md">Cloud Security Architect</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-xs">Zero-Trust · IAM · Rust · Guardrails</p>
+                </div>
+                <svg viewBox="0 0 240 52" class="w-full h-12" fill="none" aria-hidden="true">
+                  <path d="M4 46 C 46 39, 90 29, 132 22 C 172 17, 206 14, 236 9" stroke="#62E99A" stroke-width="2" stroke-linecap="round" class="animate-curve"></path>
+                </svg>
+                <div class="flex items-center justify-between pt-sm border-t border-light-border dark:border-dark-border">
+                  <span class="font-mono text-mono-sm tabular-nums">₹1.63 Cr median</span>
+                  <span class="font-mono text-mono-sm text-mint-deep dark:text-mint-accent tabular-nums">87 / 100 idx</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-light-surface-card dark:bg-dark-surface-card overflow-hidden">
+                  <div class="plate-bar-fill h-full bg-mint-accent rounded-full" data-target-width="87%" style="width: 87%;"></div>
+                </div>
+              </div>
+              <div class="flex items-center justify-between gap-sm">
+                <button type="button" class="toggle-role-note inline-flex items-center gap-xs font-label text-label-sm text-mint-deep dark:text-mint-accent">
+                  <span>Inspect trajectory</span>
+                  <span class="material-symbols-outlined text-body-sm">arrow_forward</span>
+                </button>
+                <button type="button" class="compare-toggle-btn px-sm py-xs rounded-full border border-light-border dark:border-dark-border bg-light-surface-card dark:bg-dark-surface-card font-label text-label-sm transition-colors duration-state-change" aria-pressed="false">+ Compare</button>
+              </div>
+              <p class="role-note hidden font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant pt-sm border-t border-light-border dark:border-dark-border">
+                Supply-chain attestation, runtime isolation, and AI model boundary verification.
+              </p>
+            </article>
+
+            <article class="role-card bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-xl p-xl flex flex-col justify-between gap-lg hover:border-mint-accent" style="animation-delay: 180ms;" data-role-id="full-stack" data-domain="Full-Stack" data-role-title="Senior Full-Stack Engineer" data-domain-label="Full-Stack" data-yoy="+7.4%" data-yoy-num="7.4" data-salary="₹1.41 Cr" data-salary-num="168000" data-idx="84" data-halflife="3.9 yrs" data-stack="TypeScript · React · PostgreSQL" data-keywords="senior full stack engineer typescript react postgresql">
+              <div class="flex flex-col gap-md">
+                <div class="flex items-center justify-between gap-sm">
+                  <span class="px-sm py-xs rounded-full bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border font-label text-label-sm">Full-Stack</span>
+                  <span class="px-sm py-xs rounded-full bg-mint-tint text-on-mint-tint font-mono text-mono-sm tabular-nums">+7.4% YoY</span>
+                </div>
+                <div>
+                  <h3 class="font-title text-title-md" data-design-text-token="title-md">Senior Full-Stack Engineer</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-xs">TypeScript · React · PostgreSQL</p>
+                </div>
+                <svg viewBox="0 0 240 52" class="w-full h-12" fill="none" aria-hidden="true">
+                  <path d="M4 36 C 58 34, 102 28, 146 25 C 186 22, 212 19, 236 16" stroke="#62E99A" stroke-width="2" stroke-linecap="round" class="animate-curve"></path>
+                </svg>
+                <div class="flex items-center justify-between pt-sm border-t border-light-border dark:border-dark-border">
+                  <span class="font-mono text-mono-sm tabular-nums">₹1.41 Cr median</span>
+                  <span class="font-mono text-mono-sm text-mint-deep dark:text-mint-accent tabular-nums">84 / 100 idx</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-light-surface-card dark:bg-dark-surface-card overflow-hidden">
+                  <div class="plate-bar-fill h-full bg-mint-accent rounded-full" data-target-width="84%" style="width: 84%;"></div>
+                </div>
+              </div>
+              <div class="flex items-center justify-between gap-sm">
+                <button type="button" class="toggle-role-note inline-flex items-center gap-xs font-label text-label-sm text-mint-deep dark:text-mint-accent">
+                  <span>Inspect trajectory</span>
+                  <span class="material-symbols-outlined text-body-sm">arrow_forward</span>
+                </button>
+                <button type="button" class="compare-toggle-btn px-sm py-xs rounded-full border border-light-border dark:border-dark-border bg-light-surface-card dark:bg-dark-surface-card font-label text-label-sm transition-colors duration-state-change" aria-pressed="false">+ Compare</button>
+              </div>
+              <p class="role-note hidden font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant pt-sm border-t border-light-border dark:border-dark-border">
+                Evolving into AI product engineering with streaming UIs and structured tool orchestration.
+              </p>
+            </article>
+
+            <article class="role-card bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-xl p-xl flex flex-col justify-between gap-lg hover:border-mint-accent" style="animation-delay: 240ms;" data-role-id="dist-sys" data-domain="Infra" data-role-title="Distributed Systems Engineer" data-domain-label="Cloud &amp; Infra" data-yoy="+13.1%" data-yoy-num="13.1" data-salary="₹1.71 Cr" data-salary-num="204000" data-idx="83" data-halflife="5.8 yrs" data-stack="Rust · C++ · Consensus · Storage" data-keywords="distributed systems engineer rust cpp consensus">
+              <div class="flex flex-col gap-md">
+                <div class="flex items-center justify-between gap-sm">
+                  <span class="px-sm py-xs rounded-full bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border font-label text-label-sm">Cloud &amp; Infra</span>
+                  <span class="px-sm py-xs rounded-full bg-mint-tint text-on-mint-tint font-mono text-mono-sm tabular-nums">+13.1% YoY</span>
+                </div>
+                <div>
+                  <h3 class="font-title text-title-md" data-design-text-token="title-md">Distributed Systems Engineer</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-xs">Rust · C++ · Consensus · Storage</p>
+                </div>
+                <svg viewBox="0 0 240 52" class="w-full h-12" fill="none" aria-hidden="true">
+                  <path d="M4 40 C 54 35, 98 30, 142 23 C 182 18, 210 15, 236 12" stroke="#62E99A" stroke-width="2" stroke-linecap="round" class="animate-curve"></path>
+                </svg>
+                <div class="flex items-center justify-between pt-sm border-t border-light-border dark:border-dark-border">
+                  <span class="font-mono text-mono-sm tabular-nums">₹1.71 Cr median</span>
+                  <span class="font-mono text-mono-sm text-mint-deep dark:text-mint-accent tabular-nums">83 / 100 idx</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-light-surface-card dark:bg-dark-surface-card overflow-hidden">
+                  <div class="plate-bar-fill h-full bg-mint-accent rounded-full" data-target-width="83%" style="width: 83%;"></div>
+                </div>
+              </div>
+              <div class="flex items-center justify-between gap-sm">
+                <button type="button" class="toggle-role-note inline-flex items-center gap-xs font-label text-label-sm text-mint-deep dark:text-mint-accent">
+                  <span>Inspect trajectory</span>
+                  <span class="material-symbols-outlined text-body-sm">arrow_forward</span>
+                </button>
+                <button type="button" class="compare-toggle-btn px-sm py-xs rounded-full border border-light-border dark:border-dark-border bg-light-surface-card dark:bg-dark-surface-card font-label text-label-sm transition-colors duration-state-change" aria-pressed="false">+ Compare</button>
+              </div>
+              <p class="role-note hidden font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant pt-sm border-t border-light-border dark:border-dark-border">
+                Longest skill half-life (5.8 yrs) across vector engines, streaming logs, and databases.
+              </p>
+            </article>
+
+            <article class="role-card bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-xl p-xl flex flex-col justify-between gap-lg hover:border-mint-accent" style="animation-delay: 300ms;" data-role-id="mlops-eval" data-domain="AI" data-role-title="MLOps &amp; Evaluation Engineer" data-domain-label="AI &amp; ML" data-yoy="+21.9%" data-yoy-num="21.9" data-salary="₹1.53 Cr" data-salary-num="182000" data-idx="88" data-halflife="4.6 yrs" data-stack="Python · Ray · Telemetry · Evals" data-keywords="mlops evaluation engineer python ray telemetry">
+              <div class="flex flex-col gap-md">
+                <div class="flex items-center justify-between gap-sm">
+                  <span class="px-sm py-xs rounded-full bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border font-label text-label-sm">AI &amp; ML</span>
+                  <span class="px-sm py-xs rounded-full bg-mint-tint text-on-mint-tint font-mono text-mono-sm tabular-nums">+21.9% YoY</span>
+                </div>
+                <div>
+                  <h3 class="font-title text-title-md" data-design-text-token="title-md">MLOps &amp; Evaluation Engineer</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-xs">Python · Ray · Telemetry · Evals</p>
+                </div>
+                <svg viewBox="0 0 240 52" class="w-full h-12" fill="none" aria-hidden="true">
+                  <path d="M4 44 C 50 37, 94 28, 138 20 C 176 14, 208 10, 236 7" stroke="#62E99A" stroke-width="2" stroke-linecap="round" class="animate-curve"></path>
+                </svg>
+                <div class="flex items-center justify-between pt-sm border-t border-light-border dark:border-dark-border">
+                  <span class="font-mono text-mono-sm tabular-nums">₹1.53 Cr median</span>
+                  <span class="font-mono text-mono-sm text-mint-deep dark:text-mint-accent tabular-nums">88 / 100 idx</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-light-surface-card dark:bg-dark-surface-card overflow-hidden">
+                  <div class="plate-bar-fill h-full bg-mint-accent rounded-full" data-target-width="88%" style="width: 88%;"></div>
+                </div>
+              </div>
+              <div class="flex items-center justify-between gap-sm">
+                <button type="button" class="toggle-role-note inline-flex items-center gap-xs font-label text-label-sm text-mint-deep dark:text-mint-accent">
+                  <span>Inspect trajectory</span>
+                  <span class="material-symbols-outlined text-body-sm">arrow_forward</span>
+                </button>
+                <button type="button" class="compare-toggle-btn px-sm py-xs rounded-full border border-light-border dark:border-dark-border bg-light-surface-card dark:bg-dark-surface-card font-label text-label-sm transition-colors duration-state-change" aria-pressed="false">+ Compare</button>
+              </div>
+              <p class="role-note hidden font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant pt-sm border-t border-light-border dark:border-dark-border">
+                Bridges model experimentation and production reliability with automated regression suites.
+              </p>
+            </article>
+          </div>
+
+          <!-- Floating Plate Telemetry Pill (inspired by reference strip) -->
+          <div class="flex flex-wrap items-center justify-between gap-md pt-xs">
+            <div id="plates-dots" class="flex items-center gap-xs" aria-hidden="true">
+              <span class="plate-dot w-5 h-1.5 rounded-full bg-mint-accent transition-all duration-state-change"></span>
+              <span class="plate-dot w-1.5 h-1.5 rounded-full bg-light-border dark:bg-dark-border transition-all duration-state-change"></span>
+              <span class="plate-dot w-1.5 h-1.5 rounded-full bg-light-border dark:bg-dark-border transition-all duration-state-change"></span>
+              <span class="plate-dot w-1.5 h-1.5 rounded-full bg-light-border dark:bg-dark-border transition-all duration-state-change"></span>
+              <span class="plate-dot w-1.5 h-1.5 rounded-full bg-light-border dark:bg-dark-border transition-all duration-state-change"></span>
+              <span class="plate-dot w-1.5 h-1.5 rounded-full bg-light-border dark:bg-dark-border transition-all duration-state-change"></span>
+            </div>
+            <div id="plates-status-pill" class="inline-flex items-center gap-sm px-md py-xs rounded-full bg-light-contrast-card dark:bg-dark-surface-subtle text-light-on-contrast-card dark:text-dark-on-surface border border-light-border dark:border-dark-border">
+              <span class="relative flex h-2 w-2 shrink-0">
+                <span class="animate-beacon absolute inline-flex h-full w-full rounded-full bg-mint-accent"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-mint-accent"></span>
+              </span>
+              <span id="plates-status-text" class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">Plate 01 / 06 · AI Systems Engineer</span>
+            </div>
+          </div>
+
+          <!-- Side-by-Side Role Comparison Workbench -->
+          <div id="role-compare-panel" class="mt-md rounded-xl border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface p-xl flex flex-col gap-lg">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-sm pb-md border-b border-light-border dark:border-dark-border">
+              <div class="flex items-center gap-sm flex-wrap">
+                <h3 class="font-headline text-headline-md" data-design-text-token="headline-md">Side-by-Side Role Comparison</h3>
+                <span id="compare-count-badge" class="px-sm py-xs rounded-full bg-mint-tint text-on-mint-tint font-mono text-mono-sm tabular-nums">2 / 3 selected</span>
+              </div>
+              <div class="flex items-center gap-xs flex-wrap">
+                <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hidden md:inline">Click &#34;+ Compare&#34; on any card above (up to 3)</span>
+                <a href="#compare-page" id="open-compare-pages-btn" class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm transition-transform duration-state-change hover:-translate-y-0.5">
+                  <span>Open Comparison Pages</span>
+                  <span class="material-symbols-outlined text-body-sm" aria-hidden="true">south</span>
+                </a>
+                <button id="compare-clear-btn" type="button" class="px-md py-xs rounded-full border border-light-border dark:border-dark-border bg-light-surface-card dark:bg-dark-surface-card font-label text-label-sm hover:border-mint-accent transition-colors duration-state-change">Clear</button>
+              </div>
+            </div>
+            <div id="compare-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-md"></div>
+          </div>
+        </div>
+        </div>
+
+        <div data-subpanel="roles" data-subidx="1" class="hidden flex-col gap-lg animate-enter">
+          <div class="flex flex-col gap-xs">
+            <h2 class="font-headline text-headline-md" data-design-text-token="headline-md">Engineering Role Directory</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Compact index of all tracked engineering roles with live comparison toggles, search, and sorting.</p>
+            <div class="flex flex-wrap items-center justify-between gap-sm pt-xs">
+              <span id="dir-count-label" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Showing tracked roles</span>
+              <div class="flex items-center gap-xs">
+                <label for="dir-sort-select" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Sort:</label>
+                <select id="dir-sort-select" class="rounded-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border px-md py-xs font-mono text-mono-sm">
+                  <option value="featured">Featured</option>
+                  <option value="demand">Demand Index</option>
+                  <option value="salary">Median Pay</option>
+                  <option value="yoy">YoY Growth</option>
+                  <option value="halflife">Skill Half-Life</option>
+                  <option value="automation">Lowest Automation Risk</option>
+                  <option value="opportunity">Opportunity Score</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div id="roles-directory-list" class="rounded-xl border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface divide-y divide-light-border dark:divide-dark-border"></div>
+        </div>
+
+        <div data-subpanel="roles" data-subidx="2" class="hidden flex-col gap-lg animate-enter">
+          <div class="flex flex-col gap-xs">
+            <h2 class="font-headline text-headline-md" data-design-text-token="headline-md">Role Trajectory &amp; Hiring Drivers</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Why each role is accelerating or shifting across production engineering teams.</p>
+          </div>
+          <div id="roles-notes-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-md"></div>
+        </div>
+      </section>
+
+      <!-- CARD PAGE 03: Dedicated Selected Jobs Comparison Pages -->
+      <section id="compare-page" class="page-card rounded-xl border border-light-border dark:border-dark-border bg-light-surface-card dark:bg-dark-surface-card p-xl lg:p-3xl flex flex-col gap-xl">
+        <div class="flex items-center justify-between gap-md pb-md border-b border-light-border dark:border-dark-border">
+          <span class="font-mono text-mono-sm text-mint-deep dark:text-mint-accent" data-design-text-token="mono-sm">PAGE 03 / 07 · JOB COMPARISON PAGES</span>
+          <a href="#forecast-story" class="inline-flex items-center gap-xs font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+            <span>Next Card</span>
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">south</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-md">
+          <div class="flex flex-col gap-xs">
+            <div class="flex items-center gap-sm flex-wrap">
+              <h2 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg">Deep Role Comparison</h2>
+              <span id="compare-page-count" class="px-sm py-xs rounded-full bg-mint-tint text-on-mint-tint font-mono text-mono-sm tabular-nums">2 roles active</span>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Flip through dedicated comparison pages for the roles you selected above.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-sm">
+            <div role="tablist" aria-label="Comparison pages" class="inline-flex flex-wrap items-center gap-xs p-xs rounded-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border">
+              <button type="button" role="tab" data-cpage="0" aria-selected="true" class="cpage-tab px-md py-xs rounded-full font-label text-label-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary transition-colors duration-state-change">01 · Overview Matrix</button>
+              <button type="button" role="tab" data-cpage="1" aria-selected="false" class="cpage-tab px-md py-xs rounded-full font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant transition-colors duration-state-change">02 · Pay &amp; Demand</button>
+              <button type="button" role="tab" data-cpage="2" aria-selected="false" class="cpage-tab px-md py-xs rounded-full font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant transition-colors duration-state-change">03 · Stack &amp; Durability</button>
+            </div>
+            <div class="inline-flex items-center gap-xs">
+              <button id="cpage-prev" type="button" aria-label="Previous comparison page" class="w-9 h-9 rounded-full inline-flex items-center justify-center bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border text-light-on-surface dark:text-dark-on-surface hover:border-mint-accent transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_back</span>
+              </button>
+              <button id="cpage-next" type="button" aria-label="Next comparison page" class="w-9 h-9 rounded-full inline-flex items-center justify-center bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border text-light-on-surface dark:text-dark-on-surface hover:border-mint-accent transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Active Selected Role Pills + Quick Back to Selector -->
+        <div class="flex flex-wrap items-center justify-between gap-sm">
+          <div id="compare-page-pills" class="flex flex-wrap items-center gap-xs"></div>
+          <a href="#roles-stage" class="inline-flex items-center gap-xs font-label text-label-sm text-mint-deep dark:text-mint-accent hover:underline">
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">tune</span>
+            <span>Change Selected Roles</span>
+          </a>
+        </div>
+
+        <!-- Quick Role Selector (add/swap from all tracked roles) -->
+        <div id="compare-quick-picker" class="flex flex-wrap items-center gap-xs"></div>
+
+        <!-- Multi-Page Comparison Stage -->
+        <div id="compare-pages-stage" class="rounded-xl border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface p-xl">
+          <div id="cpage-panel-0" class="cpage-panel flex flex-col gap-lg animate-enter"></div>
+          <div id="cpage-panel-1" class="cpage-panel hidden flex-col gap-lg animate-enter"></div>
+          <div id="cpage-panel-2" class="cpage-panel hidden flex-col gap-lg animate-enter"></div>
+        </div>
+
+        <div class="flex items-center justify-between gap-md font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span id="cpage-status-text" data-design-text-token="mono-sm">Comparison Page 01 / 03 · Overview Matrix</span>
+          <span id="compare-provenance-label">Baseline Demo + Live Counts</span>
+        </div>
+      </section>
+
+      <!-- CARD PAGE 04: Animated Market Trends & Future Forecast Story -->
+      <section id="forecast-story" class="page-card rounded-xl border border-light-border dark:border-dark-border bg-light-surface-card dark:bg-dark-surface-card p-xl lg:p-3xl flex flex-col gap-xl">
+        <div class="flex items-center justify-between gap-md pb-md border-b border-light-border dark:border-dark-border">
+          <span class="font-mono text-mono-sm text-mint-deep dark:text-mint-accent" data-design-text-token="mono-sm">PAGE 04 / 07 · TRENDS &amp; FUTURE FORECAST</span>
+          <a href="#skills-engineering" class="inline-flex items-center gap-xs font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+            <span>Next Card</span>
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">south</span>
+          </a>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-sm">
+          <div role="tablist" aria-label="Trends views" class="inline-flex flex-wrap items-center gap-xs p-xs rounded-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border">
+            <button type="button" role="tab" data-subtab="trends" data-subidx="0" aria-selected="true" class="px-md py-xs rounded-full font-label text-label-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary transition-colors duration-state-change">01 · Horizon Curve</button>
+            <button type="button" role="tab" data-subtab="trends" data-subidx="1" aria-selected="false" class="px-md py-xs rounded-full font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant transition-colors duration-state-change">02 · Emerging Waves</button>
+            <button type="button" role="tab" data-subtab="trends" data-subidx="2" aria-selected="false" class="px-md py-xs rounded-full font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant transition-colors duration-state-change">03 · Hiring Velocity</button>
+          </div>
+          <span data-substatus="trends" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Trends Page 01 / 03 · Horizon Curve</span>
+        </div>
+
+        <div data-subpanel="trends" data-subidx="0" class="grid grid-cols-1 lg:grid-cols-12 gap-2xl items-center animate-enter">
+          <div class="lg:col-span-5 flex flex-col gap-lg">
+            <h2 class="font-headline text-headline-lg" data-design-text-token="headline-lg">Scrub the Horizon</h2>
+            <p id="horizon-narrative" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">
+              In 2026, hiring momentum centers on AI evaluation, inference optimization, and resilient cloud-native platforms.
+            </p>
+            <div class="flex items-center gap-xs flex-wrap" role="tablist" aria-label="Forecast horizon">
+              <button type="button" data-horizon="2026" class="horizon-btn px-md py-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm">2026 Now</button>
+              <button type="button" data-horizon="2027" class="horizon-btn px-md py-xs rounded-full bg-light-surface-subtle dark:bg-dark-surface-subtle text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">2027 Outlook</button>
+              <button type="button" data-horizon="2030" class="horizon-btn px-md py-xs rounded-full bg-light-surface-subtle dark:bg-dark-surface-subtle text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">2030 Horizon</button>
+            </div>
+            <div id="trend-series-bar" class="flex flex-wrap items-center gap-xs pt-xs" aria-label="Select forecast data series"></div>
+          </div>
+
+          <div class="lg:col-span-7 relative bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-xl p-xl flex flex-col gap-md">
+            <div class="flex items-center justify-between">
+              <span id="horizon-title" class="font-title text-title-md">AI &amp; Systems Demand Curve</span>
+              <span id="horizon-stat" class="font-mono text-mono-sm text-mint-deep dark:text-mint-accent tabular-nums">+28.4% Projected</span>
+            </div>
+            <div id="forecast-tooltip" hidden class="nx-tooltip px-sm py-xs rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-mono text-mono-sm shadow-sm"></div>
+            <svg id="forecast-svg" viewBox="0 0 600 180" class="w-full h-44 overflow-visible cursor-crosshair" role="img" aria-label="Animated demand trajectory curve">
+              <line x1="0" y1="45" x2="600" y2="45" class="stroke-light-border dark:stroke-dark-border" stroke-dasharray="4 4"></line>
+              <line x1="0" y1="90" x2="600" y2="90" class="stroke-light-border dark:stroke-dark-border" stroke-dasharray="4 4"></line>
+              <line x1="0" y1="135" x2="600" y2="135" class="stroke-light-border dark:stroke-dark-border" stroke-dasharray="4 4"></line>
+              <path id="forecast-band" d="" fill="rgba(98, 233, 154, 0.14)" stroke="none"></path>
+              <line id="forecast-split-line" x1="0" y1="10" x2="0" y2="170" class="stroke-light-border dark:stroke-dark-border" stroke-dasharray="3 3" visibility="hidden"></line>
+              <line id="forecast-crosshair" x1="0" y1="10" x2="0" y2="170" class="nx-chart-crosshair" visibility="hidden"></line>
+              <path id="forecast-hist-path" class="animate-curve" d="" fill="none" stroke="#62E99A" stroke-width="3" stroke-linecap="round"></path>
+              <path id="forecast-path" class="animate-curve" d="M 10 150 C 140 138, 220 112, 340 78 C 440 50, 520 34, 590 22" fill="none" stroke="#62E99A" stroke-width="3" stroke-linecap="round"></path>
+              <circle id="forecast-hover-dot" cx="0" cy="0" r="4" fill="#17191B" stroke="#62E99A" stroke-width="2" visibility="hidden"></circle>
+              <circle id="forecast-dot" cx="590" cy="22" r="5" fill="#62E99A"></circle>
+            </svg>
+            <div class="flex items-center justify-between font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              <span id="forecast-axis-start">Baseline</span>
+              <span id="forecast-axis-mid">Mid-Cycle</span>
+              <span id="forecast-axis-end">Target Horizon</span>
+            </div>
+            <div id="trend-model-bar" class="pt-sm border-t border-light-border dark:border-dark-border flex flex-wrap items-center justify-between gap-xs font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"></div>
+          </div>
+        </div>
+
+        <div id="trends-waves-grid" data-subpanel="trends" data-subidx="1" class="hidden grid-cols-1 md:grid-cols-2 gap-md animate-enter">
+          <div class="rounded-xl border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface p-xl flex flex-col gap-sm">
+            <div class="flex items-center justify-between"><span class="font-title text-title-md">Deterministic AI Evals</span><span class="font-mono text-mono-sm text-mint-deep dark:text-mint-accent tabular-nums">+41.2% YoY</span></div>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Regression harnesses, golden datasets, and automated latency/cost guardrails.</p>
+            <div class="w-full h-1.5 rounded-full bg-light-surface-card dark:bg-dark-surface-card overflow-hidden mt-xs"><div class="h-full bg-mint-accent rounded-full" style="width:91%;"></div></div>
+          </div>
+          <div class="rounded-xl border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface p-xl flex flex-col gap-sm">
+            <div class="flex items-center justify-between"><span class="font-title text-title-md">Edge &amp; Quantized Inference</span><span class="font-mono text-mono-sm text-mint-deep dark:text-mint-accent tabular-nums">+33.8% YoY</span></div>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">On-device runtimes, WebGPU kernels, and memory-bandwidth optimization.</p>
+            <div class="w-full h-1.5 rounded-full bg-light-surface-card dark:bg-dark-surface-card overflow-hidden mt-xs"><div class="h-full bg-mint-accent rounded-full" style="width:84%;"></div></div>
+          </div>
+          <div class="rounded-xl border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface p-xl flex flex-col gap-sm">
+            <div class="flex items-center justify-between"><span class="font-title text-title-md">Runtime Isolation &amp; eBPF</span><span class="font-mono text-mono-sm text-mint-deep dark:text-mint-accent tabular-nums">+24.6% YoY</span></div>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Zero-trust sandboxes for untrusted code execution and agent tool calls.</p>
+            <div class="w-full h-1.5 rounded-full bg-light-surface-card dark:bg-dark-surface-card overflow-hidden mt-xs"><div class="h-full bg-mint-accent rounded-full" style="width:78%;"></div></div>
+          </div>
+          <div class="rounded-xl border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface p-xl flex flex-col gap-sm">
+            <div class="flex items-center justify-between"><span class="font-title text-title-md">Streaming Product UIs</span><span class="font-mono text-mono-sm text-mint-deep dark:text-mint-accent tabular-nums">+19.5% YoY</span></div>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Low-latency TypeScript interfaces with structured tool-call rendering.</p>
+            <div class="w-full h-1.5 rounded-full bg-light-surface-card dark:bg-dark-surface-card overflow-hidden mt-xs"><div class="h-full bg-mint-accent rounded-full" style="width:72%;"></div></div>
+          </div>
+        </div>
+
+        <div id="trends-velocity-grid" data-subpanel="trends" data-subidx="2" class="hidden grid-cols-1 md:grid-cols-3 gap-md animate-enter">
+          <div class="rounded-xl border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface p-xl flex flex-col justify-between gap-md">
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Seed – Series B</span>
+            <p class="font-headline text-headline-md text-mint-deep dark:text-mint-accent tabular-nums">+31.4%</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">High demand for generalist AI product engineers and founding infra builders.</p>
+          </div>
+          <div class="rounded-xl border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface p-xl flex flex-col justify-between gap-md">
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Growth &amp; Late Stage</span>
+            <p class="font-headline text-headline-md text-mint-deep dark:text-mint-accent tabular-nums">+22.0%</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Focused on reliability, FinOps, and platform security engineering.</p>
+          </div>
+          <div class="rounded-xl border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface p-xl flex flex-col justify-between gap-md">
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Enterprise Core</span>
+            <p class="font-headline text-headline-md text-mint-deep dark:text-mint-accent tabular-nums">+14.8%</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Steady modernization of data pipelines, IAM, and internal platforms.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- CARD PAGE 05: Skills & Engineering Intelligence (Contrast Split) -->
+      <section id="skills-engineering" class="page-card rounded-xl border border-light-border dark:border-dark-border bg-light-surface-card dark:bg-dark-surface-card p-xl lg:p-3xl flex flex-col gap-xl">
+        <div class="flex items-center justify-between gap-md pb-md border-b border-light-border dark:border-dark-border">
+          <span class="font-mono text-mono-sm text-mint-deep dark:text-mint-accent" data-design-text-token="mono-sm">PAGE 05 / 07 · SKILLS &amp; ENGINEERING INTELLIGENCE</span>
+          <a href="#sector-career" class="inline-flex items-center gap-xs font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+            <span>Next Card</span>
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">south</span>
+          </a>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-sm">
+          <div role="tablist" aria-label="Skills and stack views" class="inline-flex flex-wrap items-center gap-xs p-xs rounded-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border">
+            <button type="button" role="tab" data-subtab="skills" data-subidx="0" aria-selected="true" class="px-md py-xs rounded-full font-label text-label-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary transition-colors duration-state-change">01 · Intelligence Split</button>
+            <button type="button" role="tab" data-subtab="skills" data-subidx="1" aria-selected="false" class="px-md py-xs rounded-full font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant transition-colors duration-state-change">02 · Skill Half-Life</button>
+            <button type="button" role="tab" data-subtab="skills" data-subidx="2" aria-selected="false" class="px-md py-xs rounded-full font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant transition-colors duration-state-change">03 · Rising vs. Cooling</button>
+          </div>
+          <span data-substatus="skills" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Skills Page 01 / 03 · Intelligence Split</span>
+        </div>
+
+        <div id="skills-contrast-wrap" data-subpanel="skills" data-subidx="0" class="grid grid-cols-1 lg:grid-cols-2 gap-lg items-stretch animate-enter">
+          <article class="h-full bg-light-contrast-card dark:bg-dark-contrast-card text-light-on-contrast-card dark:text-dark-on-contrast-card border border-light-border dark:border-dark-border rounded-xl p-2xl flex flex-col justify-between gap-lg">
+            <div class="flex flex-col gap-sm">
+              <span class="self-start px-sm py-xs rounded-full bg-mint-accent text-on-mint-accent font-label text-label-sm">Skills Intelligence</span>
+              <h2 class="font-headline text-headline-md" data-design-text-token="headline-md">Python + Distributed Systems</h2>
+              <p class="font-body text-body-sm text-dark-on-surface-variant">
+                The highest-leverage skill combination in the 2026 index, commanding a +24% median compensation premium across AI infrastructure teams.
+              </p>
+            </div>
+            <div class="flex items-center justify-between pt-md border-t border-dark-border font-mono text-mono-sm">
+              <span>Resilience Half-Life</span>
+              <span class="text-mint-accent tabular-nums">5.8 Years</span>
+            </div>
+          </article>
+
+          <article class="h-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-xl p-2xl flex flex-col justify-between gap-lg">
+            <div class="flex flex-col gap-sm">
+              <span class="self-start px-sm py-xs rounded-full bg-light-surface-subtle dark:bg-dark-surface-subtle font-label text-label-sm">Engineering Intelligence</span>
+              <h2 class="font-headline text-headline-md" data-design-text-token="headline-md">Stack Adoption vs. Retention</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                TypeScript + React (92% retention) and Go + Kubernetes (89% retention) anchor production teams while experimental wrappers churn.
+              </p>
+            </div>
+            <div class="flex items-center justify-between pt-md border-t border-light-border dark:border-dark-border font-mono text-mono-sm">
+              <span>Production Stability</span>
+              <span class="text-mint-deep dark:text-mint-accent tabular-nums">92% Retained</span>
+            </div>
+          </article>
+        </div>
+
+        <div id="skills-halflife-list" data-subpanel="skills" data-subidx="1" class="hidden flex-col gap-md rounded-xl border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface p-xl animate-enter">
+          <div class="flex flex-col gap-xs">
+            <div class="flex items-center justify-between font-mono text-mono-sm tabular-nums"><span>Distributed Consensus &amp; Storage (Rust / C++)</span><span class="text-mint-deep dark:text-mint-accent">5.8 yrs</span></div>
+            <div class="w-full h-2 rounded-full bg-light-surface-card dark:bg-dark-surface-card overflow-hidden"><div class="h-full bg-mint-accent rounded-full" style="width:94%;"></div></div>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <div class="flex items-center justify-between font-mono text-mono-sm tabular-nums"><span>Zero-Trust Cloud Security &amp; IAM</span><span class="text-mint-deep dark:text-mint-accent">5.4 yrs</span></div>
+            <div class="w-full h-2 rounded-full bg-light-surface-card dark:bg-dark-surface-card overflow-hidden"><div class="h-full bg-mint-accent rounded-full" style="width:88%;"></div></div>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <div class="flex items-center justify-between font-mono text-mono-sm tabular-nums"><span>Kubernetes &amp; Go Platform Infra</span><span class="text-mint-deep dark:text-mint-accent">5.1 yrs</span></div>
+            <div class="w-full h-2 rounded-full bg-light-surface-card dark:bg-dark-surface-card overflow-hidden"><div class="h-full bg-mint-accent rounded-full" style="width:82%;"></div></div>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <div class="flex items-center justify-between font-mono text-mono-sm tabular-nums"><span>Python + CUDA Inference Serving</span><span class="text-mint-deep dark:text-mint-accent">4.2 yrs</span></div>
+            <div class="w-full h-2 rounded-full bg-light-surface-card dark:bg-dark-surface-card overflow-hidden"><div class="h-full bg-mint-accent rounded-full" style="width:74%;"></div></div>
+          </div>
+        </div>
+
+        <div id="skills-rising-cooling-grid" data-subpanel="skills" data-subidx="2" class="hidden grid-cols-1 md:grid-cols-2 gap-md animate-enter">
+          <div class="rounded-xl border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface p-xl flex flex-col gap-md">
+            <span class="self-start px-sm py-xs rounded-full bg-mint-tint text-on-mint-tint font-label text-label-sm">Fastest Rising</span>
+            <ul class="flex flex-col gap-sm font-mono text-mono-sm tabular-nums">
+              <li class="flex justify-between"><span>LLM Evaluation Harnesses</span><span class="text-mint-deep dark:text-mint-accent">+41%</span></li>
+              <li class="flex justify-between"><span>Rust Async &amp; eBPF</span><span class="text-mint-deep dark:text-mint-accent">+26%</span></li>
+              <li class="flex justify-between"><span>Ray &amp; Distributed Training</span><span class="text-mint-deep dark:text-mint-accent">+22%</span></li>
+            </ul>
+          </div>
+          <div class="rounded-xl border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface p-xl flex flex-col gap-md">
+            <span class="self-start px-sm py-xs rounded-full bg-light-surface-subtle dark:bg-dark-surface-subtle font-label text-label-sm">Consolidating / Cooling</span>
+            <ul class="flex flex-col gap-sm font-mono text-mono-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              <li class="flex justify-between"><span>Thin Prompt Wrappers</span><span>-18%</span></li>
+              <li class="flex justify-between"><span>Manual Config Ops</span><span>-14%</span></li>
+              <li class="flex justify-between"><span>Legacy Monolith J2EE</span><span>-9%</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- CARD PAGE 06: Interactive Industry Switcher & Career Simulator -->
+      <section id="sector-career" class="page-card rounded-xl border border-light-border dark:border-dark-border bg-light-surface-card dark:bg-dark-surface-card p-xl lg:p-3xl flex flex-col gap-xl">
+        <div class="flex items-center justify-between gap-md pb-md border-b border-light-border dark:border-dark-border">
+          <span class="font-mono text-mono-sm text-mint-deep dark:text-mint-accent" data-design-text-token="mono-sm">PAGE 06 / 07 · INDUSTRIES &amp; CAREER ADVISOR</span>
+          <a href="#reports-about" class="inline-flex items-center gap-xs font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+            <span>Next Card</span>
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">south</span>
+          </a>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-sm">
+          <div role="tablist" aria-label="Industries and career views" class="inline-flex flex-wrap items-center gap-xs p-xs rounded-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border">
+            <button type="button" role="tab" data-subtab="industries" data-subidx="0" aria-selected="true" class="px-md py-xs rounded-full font-label text-label-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary transition-colors duration-state-change">01 · Sector &amp; Transition</button>
+            <button type="button" role="tab" data-subtab="industries" data-subidx="1" aria-selected="false" class="px-md py-xs rounded-full font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant transition-colors duration-state-change">02 · Industry Matrix</button>
+            <button type="button" role="tab" data-subtab="industries" data-subidx="2" aria-selected="false" class="px-md py-xs rounded-full font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant transition-colors duration-state-change">03 · Career Roadmaps</button>
+          </div>
+          <span data-substatus="industries" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Industries Page 01 / 03 · Sector &amp; Transition</span>
+        </div>
+
+        <div data-subpanel="industries" data-subidx="0" class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-stretch animate-enter">
+          <div class="lg:col-span-6 bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-xl p-xl flex flex-col justify-between gap-lg">
+            <div class="flex flex-col gap-sm">
+              <span class="font-mono text-mono-sm text-mint-deep dark:text-mint-accent">INDUSTRY PULSE</span>
+              <h2 class="font-headline text-headline-md" data-design-text-token="headline-md">Sector Hiring Intensity</h2>
+              <div class="flex flex-wrap gap-xs pt-xs">
+                <button type="button" data-ind="it" class="ind-btn px-sm py-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm">IT</button>
+                <button type="button" data-ind="bank" class="ind-btn px-sm py-xs rounded-full bg-light-surface-subtle dark:bg-dark-surface-subtle font-label text-label-sm">Banking</button>
+                <button type="button" data-ind="health" class="ind-btn px-sm py-xs rounded-full bg-light-surface-subtle dark:bg-dark-surface-subtle font-label text-label-sm">Healthcare</button>
+                <button type="button" data-ind="energy" class="ind-btn px-sm py-xs rounded-full bg-light-surface-subtle dark:bg-dark-surface-subtle font-label text-label-sm">Energy</button>
+              </div>
+            </div>
+            <div class="p-lg rounded-lg bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border flex items-center justify-between gap-md">
+              <div>
+                <p id="ind-name" class="font-title text-title-md">Information Technology</p>
+                <p id="ind-stack" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Python, TypeScript, Kubernetes</p>
+                <p id="ind-bls-meta" class="font-mono text-mono-sm text-mint-deep dark:text-mint-accent mt-xs hidden"></p>
+              </div>
+              <span id="ind-growth" class="font-headline text-headline-md text-mint-deep dark:text-mint-accent tabular-nums">+18.4%</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-xl p-xl flex flex-col justify-between gap-lg">
+            <div class="flex flex-col gap-sm">
+              <span class="font-mono text-mono-sm text-mint-deep dark:text-mint-accent">CAREER ADVISOR</span>
+              <h2 class="font-headline text-headline-md" data-design-text-token="headline-md">Quick Transition Path</h2>
+              <div class="grid grid-cols-2 gap-sm pt-xs">
+                <select id="sim-from" aria-label="Current role" class="rounded-md bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border px-sm py-xs font-body text-body-sm">
+                  <option value="fe">Frontend Eng</option>
+                  <option value="be">Backend Eng</option>
+                  <option value="cs">CS Student</option>
+                </select>
+                <select id="sim-to" aria-label="Target role" class="rounded-md bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border px-sm py-xs font-body text-body-sm">
+                  <option value="aip">AI Product Eng</option>
+                  <option value="mli">ML Infra Eng</option>
+                  <option value="sec">Cloud Sec Arch</option>
+                </select>
+              </div>
+            </div>
+            <div class="p-lg rounded-lg bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border flex items-center justify-between gap-md">
+              <div>
+                <p id="sim-gap" class="font-title text-title-md">Focus: LLM Evals &amp; Streaming</p>
+                <p id="sim-ramp" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">10–14 Weeks Estimated Ramp</p>
+              </div>
+              <span id="sim-overlap" class="px-sm py-xs rounded-full bg-mint-tint text-on-mint-tint font-mono text-mono-sm tabular-nums">74% Match</span>
+            </div>
+            <div id="sim-extra" class="flex flex-wrap items-center justify-between gap-xs font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"></div>
+          </div>
+        </div>
+
+        <div id="ind-matrix-grid" data-subpanel="industries" data-subidx="1" class="hidden grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-md animate-enter">
+          <div class="rounded-xl border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface p-lg flex flex-col justify-between gap-md">
+            <div><span class="font-label text-label-sm text-mint-deep dark:text-mint-accent">IT &amp; Cloud</span><h3 class="font-title text-title-md mt-xs">Information Tech</h3></div>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Python, TS, K8s · AI Systems &amp; Platform</p>
+            <span class="font-mono text-mono-sm text-mint-deep dark:text-mint-accent tabular-nums">+18.4% YoY</span>
+          </div>
+          <div class="rounded-xl border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface p-lg flex flex-col justify-between gap-md">
+            <div><span class="font-label text-label-sm text-mint-deep dark:text-mint-accent">FinTech</span><h3 class="font-title text-title-md mt-xs">Banking &amp; Payments</h3></div>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Go, Java, Kafka · Low-Latency Ledgers</p>
+            <span class="font-mono text-mono-sm text-mint-deep dark:text-mint-accent tabular-nums">+11.2% YoY</span>
+          </div>
+          <div class="rounded-xl border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface p-lg flex flex-col justify-between gap-md">
+            <div><span class="font-label text-label-sm text-mint-deep dark:text-mint-accent">BioTech</span><h3 class="font-title text-title-md mt-xs">Healthcare Systems</h3></div>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Python, FHIR, Cloud · Clinical Telemetry</p>
+            <span class="font-mono text-mono-sm text-mint-deep dark:text-mint-accent tabular-nums">+14.7% YoY</span>
+          </div>
+          <div class="rounded-xl border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface p-lg flex flex-col justify-between gap-md">
+            <div><span class="font-label text-label-sm text-mint-deep dark:text-mint-accent">Grid Tech</span><h3 class="font-title text-title-md mt-xs">Energy &amp; Compute</h3></div>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Python, TimescaleDB, Go · Load Balancing</p>
+            <span class="font-mono text-mono-sm text-mint-deep dark:text-mint-accent tabular-nums">+16.9% YoY</span>
+          </div>
+        </div>
+
+        <div id="career-roadmaps-grid" data-subpanel="industries" data-subidx="2" class="hidden grid-cols-1 md:grid-cols-2 gap-md animate-enter">
+          <div class="rounded-xl border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface p-xl flex flex-col gap-sm">
+            <span class="font-mono text-mono-sm text-mint-deep dark:text-mint-accent">ROADMAP A · 10–14 WEEKS</span>
+            <h3 class="font-title text-title-md">Frontend → AI Product Engineer</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Weeks 1–4: Streaming tool UIs · Weeks 5–8: Deterministic evals &amp; trace logging · Weeks 9–12: Latency budgets &amp; guardrails.</p>
+          </div>
+          <div class="rounded-xl border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface p-xl flex flex-col gap-sm">
+            <span class="font-mono text-mono-sm text-mint-deep dark:text-mint-accent">ROADMAP B · 10–14 WEEKS</span>
+            <h3 class="font-title text-title-md">Backend → ML Infrastructure Engineer</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Weeks 1–4: PyTorch serving &amp; batching · Weeks 5–8: GPU cluster scheduling · Weeks 9–12: Quantization &amp; telemetry.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- RECOMMENDED JOBS FOR YOU (Field & Interest Analyzer) -->
+      <section id="recommended-jobs" class="page-card rounded-xl border border-light-border dark:border-dark-border bg-light-surface-card dark:bg-dark-surface-card p-xl lg:p-3xl flex flex-col gap-xl">
+        <div class="flex flex-wrap items-center justify-between gap-md pb-md border-b border-light-border dark:border-dark-border">
+          <span class="font-mono text-mono-sm text-mint-deep dark:text-mint-accent">PERSONALIZED ADVISOR · RECOMMENDED JOBS</span>
+          <a href="#compare-page" class="inline-flex items-center gap-xs font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+            <span>Compare Selected</span>
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">north</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-md">
+          <div class="flex flex-col gap-xs">
+            <h2 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">Jobs You Should Opt For</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Select your field and primary interest to see the top-ranked roles with future scope, INR pay, and automation resilience.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-sm">
+            <select id="rec-field" aria-label="Select your field" class="rounded-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border px-md py-xs font-mono text-mono-sm">
+              <option value="all">Field: All Tech</option>
+              <option value="AI">Field: AI &amp; ML</option>
+              <option value="Infra">Field: Cloud &amp; Infra</option>
+              <option value="Security">Field: Security</option>
+              <option value="Full-Stack">Field: Full-Stack</option>
+            </select>
+            <select id="rec-interest" aria-label="Select your priority" class="rounded-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border px-md py-xs font-mono text-mono-sm">
+              <option value="balanced">Interest: Best Overall Future</option>
+              <option value="pay">Interest: Highest INR Pay</option>
+              <option value="safe">Interest: Lowest Automation Risk</option>
+              <option value="growth">Interest: Fastest Hiring Growth</option>
+              <option value="durable">Interest: Longest Skill Durability</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="rec-summary-banner" class="rounded-xl border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface p-lg font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"></div>
+        <div id="rec-jobs-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-md"></div>
+      </section>
+
+      <!-- CARD PAGE 07: Public Reports & About Colophon -->
+      <section id="reports-about" class="page-card rounded-xl border border-light-border dark:border-dark-border bg-light-surface-card dark:bg-dark-surface-card p-xl lg:p-3xl flex flex-col gap-xl">
+        <div class="flex items-center justify-between gap-md pb-md border-b border-light-border dark:border-dark-border">
+          <span class="font-mono text-mono-sm text-mint-deep dark:text-mint-accent" data-design-text-token="mono-sm">PAGE 07 / 07 · PUBLIC BRIEFINGS &amp; ABOUT</span>
+          <a href="#page-1" class="inline-flex items-center gap-xs font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+            <span>Back to Top</span>
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">north</span>
+          </a>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-sm">
+          <div role="tablist" aria-label="Reports views" class="inline-flex flex-wrap items-center gap-xs p-xs rounded-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border">
+            <button type="button" role="tab" data-subtab="reports" data-subidx="0" aria-selected="true" class="px-md py-xs rounded-full font-label text-label-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary transition-colors duration-state-change">01 · Q4 2026 Briefing</button>
+            <button type="button" role="tab" data-subtab="reports" data-subidx="1" aria-selected="false" class="px-md py-xs rounded-full font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant transition-colors duration-state-change">02 · Archive Editions</button>
+            <button type="button" role="tab" data-subtab="reports" data-subidx="2" aria-selected="false" class="px-md py-xs rounded-full font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant transition-colors duration-state-change">03 · Methodology &amp; About</button>
+          </div>
+          <span data-substatus="reports" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Reports Page 01 / 03 · Q4 2026 Briefing</span>
+        </div>
+
+        <div data-subpanel="reports" data-subidx="0" class="flex flex-col gap-lg animate-enter">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-md">
+            <div>
+              <h2 class="font-headline text-headline-md" data-design-text-token="headline-md">Q4 2026 Global Engineering &amp; AI Labor Index</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-xs">100% public intelligence—no login, no signup, no accounts.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-xs">
+              <a href="/api/reports/q4-2026-index/download?format=md" class="px-md py-sm rounded-full border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface hover:border-mint-accent font-mono text-mono-sm transition-colors duration-state-change">MD ↓</a>
+              <a href="/api/reports/q4-2026-index/download?format=csv" class="px-md py-sm rounded-full border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface hover:border-mint-accent font-mono text-mono-sm transition-colors duration-state-change">CSV ↓</a>
+              <a href="/api/reports/q4-2026-index/download?format=json" class="px-md py-sm rounded-full border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface hover:border-mint-accent font-mono text-mono-sm transition-colors duration-state-change">JSON ↓</a>
+              <button id="briefing-toggle" type="button" class="self-start px-lg py-sm rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md">Read Briefing</button>
+            </div>
+          </div>
+          <div id="briefing-body" hidden class="p-xl rounded-xl bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            Production AI hiring shifted decisively toward inference optimization, deterministic evaluation harnesses, and systems reliability. All metrics shown are clearly labeled illustrative demo signals.
+          </div>
+        </div>
+
+        <div id="reports-archive-grid" data-subpanel="reports" data-subidx="1" class="hidden grid-cols-1 md:grid-cols-3 gap-md animate-enter">
+          <div class="rounded-xl border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface p-xl flex flex-col justify-between gap-md">
+            <span class="font-mono text-mono-sm text-mint-deep dark:text-mint-accent">Q3 2026 EDITION</span>
+            <h3 class="font-title text-title-md">Cloud &amp; Zero-Trust Security</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Runtime isolation and supply-chain attestation drove +18.6% YoY demand.</p>
+          </div>
+          <div class="rounded-xl border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface p-xl flex flex-col justify-between gap-md">
+            <span class="font-mono text-mono-sm text-mint-deep dark:text-mint-accent">Q2 2026 EDITION</span>
+            <h3 class="font-title text-title-md">AI Systems Compensation Study</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Inference and CUDA optimization roles led median pay at ₹1.78 Cr.</p>
+          </div>
+          <div class="rounded-xl border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface p-xl flex flex-col justify-between gap-md">
+            <span class="font-mono text-mono-sm text-mint-deep dark:text-mint-accent">Q1 2026 EDITION</span>
+            <h3 class="font-title text-title-md">Graduate &amp; Early-Career Pulse</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Strongest entry-level traction in evaluation tooling and full-stack TypeScript.</p>
+          </div>
+        </div>
+
+        <div data-subpanel="reports" data-subidx="2" class="hidden rounded-xl border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface p-xl flex-col gap-md animate-enter">
+          <h2 class="font-headline text-headline-md" data-design-text-token="headline-md">Open Methodology &amp; About NEXORA</h2>
+          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            NEXORA is an open, public-access engineering market intelligence platform—no login, no signup, no accounts. Every metric explicitly distinguishes Historical observations, Live public API signals, Model Forecasts, and Illustrative Demo baseline values.
+          </p>
+          <div id="pipeline-status-panel" class="pt-md border-t border-light-border dark:border-dark-border flex flex-col gap-md"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+    <div id="nx-modal" hidden class="nx-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="nx-modal-title">
+    <div class="nx-modal-panel rounded-xl border border-light-border dark:border-dark-border bg-light-surface-card dark:bg-dark-surface-card p-xl lg:p-2xl flex flex-col gap-lg animate-enter">
+      <div class="flex items-start justify-between gap-md pb-md border-b border-light-border dark:border-dark-border">
+        <div>
+          <span id="nx-modal-eyebrow" class="font-mono text-mono-sm text-mint-deep dark:text-mint-accent"></span>
+          <h3 id="nx-modal-title" class="font-headline text-headline-md mt-xs"></h3>
+        </div>
+        <button id="nx-modal-close" type="button" aria-label="Close detail dialog" class="w-9 h-9 rounded-full border border-light-border dark:border-dark-border inline-flex items-center justify-center hover:border-mint-accent">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div id="nx-modal-body" class="flex flex-col gap-md"></div>
+    </div>
+  </div>
+  <script src="/lottery-intro.js"></script>
+  <script src="/hero-field.js"></script>
+  <script src="/app.js"></script>
+</body></html>

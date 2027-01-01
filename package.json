@@ -1,0 +1,16 @@
+{
+  "name": "nexora-career-intelligence",
+  "version": "1.0.0",
+  "description": "Open, publicly accessible career intelligence website powered by NEXORA Stitch design, exact animation preservation, SQLite historical store, real forecasting engine, and public API pipeline.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "dev": "node --env-file-if-exists=.env --watch server.js",
+    "refresh": "node --env-file-if-exists=.env src/pipeline/cli-refresh.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "license": "MIT"
+}

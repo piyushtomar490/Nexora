@@ -1,0 +1,811 @@
+﻿<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXORA — Loading Experience</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'mint-accent': '#62E99A',
+        'on-mint-accent': '#00210F',
+        'mint-tint': '#C2FFD2',
+        'on-mint-tint': '#00210F',
+        'mint-deep': '#006D3D',
+        'danger': '#BA1A1A',
+        'on-danger': '#FFFFFF',
+        'danger-tint': '#FFDAD6',
+        'on-danger-tint': '#410002',
+        'light-surface': '#F4F5F5',
+        'light-on-surface': '#17191B',
+        'light-surface-card': '#FFFFFF',
+        'light-on-surface-card': '#17191B',
+        'light-surface-subtle': '#F0F1F1',
+        'light-on-surface-subtle': '#17191B',
+        'light-border': '#E7E9E9',
+        'light-primary': '#17191B',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#F0F1F1',
+        'light-on-secondary': '#17191B',
+        'light-on-surface-variant': '#5C5F5F',
+        'light-muted': '#929797',
+        'light-contrast-card': '#17191B',
+        'light-on-contrast-card': '#F3F5F4',
+        'dark-surface': '#101313',
+        'dark-on-surface': '#F3F5F4',
+        'dark-surface-card': '#1B2020',
+        'dark-on-surface-card': '#F3F5F4',
+        'dark-surface-subtle': '#222828',
+        'dark-on-surface-subtle': '#F3F5F4',
+        'dark-border': '#303836',
+        'dark-primary': '#F3F5F4',
+        'dark-on-primary': '#101313',
+        'dark-secondary': '#27332A',
+        'dark-on-secondary': '#F3F5F4',
+        'dark-on-surface-variant': '#A2AAA7',
+        'dark-muted': '#A2AAA7',
+        'dark-contrast-card': '#101313',
+        'dark-on-contrast-card': '#F3F5F4',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+        'section': '40px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-1.2px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.8px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'card-enter': '280ms',
+        'chart-draw': '600ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-enter': '0ms',
+        'chart-draw': '80ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'card-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'chart-draw': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .font-stylish-cta {
+      font-family: 'Space Grotesk', 'Inter', sans-serif;
+    }
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes nexoraEnter {
+      from { opacity: 0.96; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes orbitSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes orbitSpinReverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    @keyframes pingRing {
+      0% { transform: scale(0.92); opacity: 0.55; }
+      70% { transform: scale(1.12); opacity: 0; }
+      100% { transform: scale(1.12); opacity: 0; }
+    }
+    @keyframes wavePulse {
+      0%, 100% { transform: scaleY(0.35); opacity: 0.65; }
+      50% { transform: scaleY(1); opacity: 1; }
+    }
+    @keyframes pulseBeacon {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.45; }
+    }
+    @keyframes logSwap {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes ctaShimmer {
+      0% { transform: translateX(-140%) skewX(-18deg); }
+      55%, 100% { transform: translateX(280%) skewX(-18deg); }
+    }
+    @keyframes arrowNudge {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(5px); }
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .stage-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(98, 233, 154, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(98, 233, 154, 0.08) 1px, transparent 1px),
+        radial-gradient(ellipse 68% 58% at 14% 18%, rgba(194, 255, 210, 0.72) 0%, rgba(194, 255, 210, 0) 68%),
+        radial-gradient(ellipse 64% 56% at 86% 84%, rgba(98, 233, 154, 0.26) 0%, rgba(98, 233, 154, 0) 66%),
+        linear-gradient(135deg, rgba(194, 255, 210, 0.46) 0%, rgba(244, 245, 245, 0) 48%, rgba(194, 255, 210, 0.40) 100%);
+      background-size: 40px 40px, 40px 40px, 100% 100%, 100% 100%, 100% 100%;
+    }
+    .dark .stage-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(98, 233, 154, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(98, 233, 154, 0.05) 1px, transparent 1px),
+        radial-gradient(ellipse 68% 58% at 14% 18%, rgba(98, 233, 154, 0.12) 0%, rgba(98, 233, 154, 0) 68%),
+        radial-gradient(ellipse 64% 56% at 86% 84%, rgba(0, 109, 61, 0.18) 0%, rgba(0, 109, 61, 0) 66%),
+        linear-gradient(135deg, rgba(98, 233, 154, 0.08) 0%, rgba(16, 19, 19, 0) 50%, rgba(0, 109, 61, 0.12) 100%);
+      background-size: 40px 40px, 40px 40px, 100% 100%, 100% 100%, 100% 100%;
+    }
+    .animate-enter { animation: nexoraEnter 380ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+    .animate-orbit { animation: orbitSpin 3.6s linear infinite; transform-origin: center; }
+    .animate-orbit-reverse { animation: orbitSpinReverse 12s linear infinite; transform-origin: center; }
+    .animate-ping-ring { animation: pingRing 2.2s cubic-bezier(0, 0, 0.2, 1) infinite; transform-origin: center; }
+    .animate-beacon { animation: pulseBeacon 2.2s ease-in-out infinite; }
+    .animate-log-swap { animation: logSwap 280ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+    .wave-bar { animation: wavePulse 1.1s ease-in-out infinite; transform-origin: bottom center; }
+    .cta-shimmer { animation: ctaShimmer 2.8s cubic-bezier(0.16, 1, 0.3, 1) infinite; }
+    .cta-arrow { animation: arrowNudge 1.6s ease-in-out infinite; }
+    .animate-float-slow { animation: floatSlow 4.8s ease-in-out infinite; }
+
+    /* Hover micro-interactions */
+    .gauge-interactive {
+      transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .gauge-interactive:hover {
+      transform: scale(1.03);
+    }
+    .gauge-interactive .gauge-ring-outer,
+    .gauge-interactive .gauge-pct,
+    .gauge-interactive .gauge-status {
+      transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1), letter-spacing 240ms cubic-bezier(0.16, 1, 0.3, 1), opacity 240ms ease;
+    }
+    .gauge-interactive:hover .gauge-ring-outer {
+      animation-duration: 5s;
+    }
+    .gauge-interactive:hover .gauge-pct {
+      transform: scale(1.07);
+    }
+    .gauge-interactive:hover .gauge-status {
+      letter-spacing: 0.14em;
+    }
+    .wave-eq:hover .wave-bar {
+      animation-duration: 0.55s;
+    }
+    .cta-enter:hover .cta-arrow {
+      animation: none;
+      transform: translateX(6px);
+      transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .cta-enter:hover .cta-shimmer {
+      animation-duration: 1.4s;
+    }
+
+    /* Main boot card interactive hover animations */
+    .main-boot-card {
+      --mx: 50%;
+      --my: 50%;
+      transition: transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1), border-color 240ms ease;
+    }
+    .main-boot-card:hover {
+      transform: translateY(-4px) scale(1.012);
+      border-color: rgba(98, 233, 154, 0.72);
+    }
+    .main-boot-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(420px circle at var(--mx) var(--my), rgba(98, 233, 154, 0.14), transparent 68%);
+      transition: opacity 280ms ease;
+      z-index: 0;
+    }
+    .dark .main-boot-card::before {
+      background: radial-gradient(420px circle at var(--mx) var(--my), rgba(98, 233, 154, 0.11), transparent 68%);
+    }
+    .main-boot-card:hover::before {
+      opacity: 1;
+    }
+    .main-boot-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      pointer-events: none;
+      opacity: 0;
+      background: linear-gradient(90deg, transparent 0%, rgba(98, 233, 154, 0.85) 50%, transparent 100%);
+      transform: translateX(-100%);
+      transition: opacity 240ms ease;
+      z-index: 1;
+    }
+    .main-boot-card:hover::after {
+      opacity: 1;
+      animation: cardTopSweep 1.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    }
+    @keyframes cardTopSweep {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+    .main-boot-card .card-corner {
+      transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1), border-color 260ms ease, opacity 260ms ease;
+      opacity: 0.45;
+    }
+    .main-boot-card:hover .card-corner {
+      opacity: 1;
+      border-color: #62E99A;
+      transform: scale(1.18);
+    }
+    .main-boot-card:hover .wave-bar {
+      animation-duration: 0.72s;
+    }
+    .main-boot-card:hover .gauge-ring-outer {
+      animation-duration: 7s;
+    }
+    .main-boot-card:hover .animate-beacon {
+      animation-duration: 1.2s;
+    }
+
+    /* Box assembly animations on load */
+    @keyframes assembleTL {
+      from { opacity: 0.01; transform: translate(-28px, -18px) scale(0.94); }
+      to { opacity: 1; transform: translate(0, 0) scale(1); }
+    }
+    @keyframes assembleTR {
+      from { opacity: 0.01; transform: translate(28px, -18px) scale(0.94); }
+      to { opacity: 1; transform: translate(0, 0) scale(1); }
+    }
+    @keyframes assembleBL {
+      from { opacity: 0.01; transform: translate(-28px, 18px) scale(0.94); }
+      to { opacity: 1; transform: translate(0, 0) scale(1); }
+    }
+    @keyframes assembleBR {
+      from { opacity: 0.01; transform: translate(28px, 18px) scale(0.94); }
+      to { opacity: 1; transform: translate(0, 0) scale(1); }
+    }
+    @keyframes assembleUp {
+      from { opacity: 0.01; transform: translateY(18px) scale(0.97); }
+      to { opacity: 1; transform: translate(0, 0) scale(1); }
+    }
+    .assemble-tl { animation: assembleTL 480ms cubic-bezier(0.16, 1, 0.3, 1) 60ms both; }
+    .assemble-tr { animation: assembleTR 480ms cubic-bezier(0.16, 1, 0.3, 1) 140ms both; }
+    .assemble-bl { animation: assembleBL 480ms cubic-bezier(0.16, 1, 0.3, 1) 220ms both; }
+    .assemble-br { animation: assembleBR 480ms cubic-bezier(0.16, 1, 0.3, 1) 300ms both; }
+    .assemble-up { animation: assembleUp 480ms cubic-bezier(0.16, 1, 0.3, 1) 380ms both; }
+
+    /* Dramatic zoom-in portal transition when clicking Enter NEXORA */
+    body.is-entering-nexora #main-boot-card {
+      transform: scale(1.42) !important;
+      opacity: 0 !important;
+      transition: transform 560ms cubic-bezier(0.22, 1, 0.36, 1), opacity 460ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+      will-change: transform, opacity;
+    }
+    body.is-entering-nexora #ambient-field-canvas {
+      transform: scale(1.65);
+      opacity: 0.2;
+      transition: transform 560ms cubic-bezier(0.22, 1, 0.36, 1), opacity 480ms ease;
+      will-change: transform, opacity;
+    }
+    body.is-entering-nexora #loading-stage::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      pointer-events: none;
+      background: radial-gradient(circle at center, rgba(98, 233, 154, 0.28) 0%, rgba(244, 245, 245, 0.96) 62%, #F4F5F5 100%);
+      animation: nxPortalFlash 560ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .dark body.is-entering-nexora #loading-stage::after,
+    html.dark body.is-entering-nexora #loading-stage::after {
+      background: radial-gradient(circle at center, rgba(98, 233, 154, 0.22) 0%, rgba(16, 19, 19, 0.96) 62%, #101313 100%);
+    }
+    @keyframes nxPortalFlash {
+      0% { opacity: 0; transform: scale(0.85); }
+      55% { opacity: 0.95; transform: scale(1.04); }
+      100% { opacity: 1; transform: scale(1.12); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-enter, .animate-orbit, .animate-orbit-reverse, .animate-ping-ring, .animate-beacon, .animate-log-swap, .wave-bar, .cta-shimmer, .cta-arrow, .animate-float-slow,
+      .assemble-tl, .assemble-tr, .assemble-bl, .assemble-br, .assemble-up,
+      .main-boot-card:hover, .main-boot-card:hover::after {
+        animation: none !important; opacity: 1 !important; transform: none !important; translate: none !important; rotate: none !important;
+      }
+      .gauge-interactive:hover, .gauge-interactive:hover .gauge-pct, .cta-enter:hover .cta-arrow,
+      .main-boot-card:hover .card-corner {
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-mint-accent selection:text-on-mint-accent transition-colors duration-state-change">
+
+  <div class="min-h-[1024px] flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top Bar -->
+    <header class="sticky top-0 z-30 bg-light-surface dark:bg-dark-surface border-b border-light-border dark:border-dark-border transition-colors duration-state-change">
+      <div class="max-w-[1320px] mx-auto px-lg lg:px-2xl h-16 flex items-center justify-between gap-lg">
+        <a href="/" class="group flex items-center gap-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint-accent rounded">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="shrink-0 transition-transform duration-state-change group-hover:scale-105">
+            <rect x="2" y="2" width="20" height="20" rx="5" class="fill-light-primary dark:fill-dark-primary"></rect>
+            <path d="M7.5 16.5V7.5L13.5 13.5V7.5" stroke="#62E99A" stroke-width="2" stroke-linecap="square"></path>
+            <circle cx="16.5" cy="15.5" r="1.5" fill="#62E99A"></circle>
+          </svg>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md tracking-tight leading-none transition-colors duration-state-change group-hover:text-mint-deep dark:group-hover:text-mint-accent" data-design-text-token="title-md">NEXORA</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant leading-none mt-xs" data-design-text-token="label-sm">See What&#39;s Next.</span>
+          </div>
+        </a>
+
+        <div class="flex items-center gap-sm shrink-0">
+          <button id="theme-toggle-btn" type="button" aria-label="Switch color theme" class="group inline-flex items-center justify-center gap-xs h-9 px-md rounded-full bg-light-surface-card dark:bg-dark-surface-card text-light-on-surface dark:text-dark-on-surface border border-light-border dark:border-dark-border transition-all duration-state-change hover:border-mint-accent hover:-translate-y-0.5 active:scale-[0.97]">
+            <span id="theme-icon" class="material-symbols-outlined text-body-md transition-transform duration-state-change group-hover:rotate-12" aria-hidden="true">dark_mode</span>
+            <span id="theme-label" class="font-label text-label-sm" data-design-text-token="label-sm">Dark</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Loading Stage -->
+    <main id="loading-stage" class="relative overflow-hidden stage-grid-bg flex-1 w-full px-lg lg:px-2xl pt-12 lg:pt-20 pb-2xl flex items-start justify-center">
+      <canvas id="ambient-field-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-0" aria-hidden="true"></canvas>
+
+      <!-- Enhanced Outer Corner Orbital Radar Rings -->
+      <svg viewBox="0 0 200 200" class="hidden lg:block pointer-events-none absolute -top-14 -left-14 w-72 h-72 z-0 opacity-85" aria-hidden="true">
+        <circle cx="100" cy="100" r="88" fill="none" class="stroke-light-border dark:stroke-dark-border animate-orbit-reverse" stroke-width="1.2" stroke-dasharray="4 8" style="transform-box: fill-box; transform-origin: center;"></circle>
+        <circle cx="100" cy="100" r="68" fill="none" class="stroke-mint-accent/55 animate-orbit" stroke-width="1.5" stroke-dasharray="22 36" style="transform-box: fill-box; transform-origin: center;"></circle>
+        <circle cx="100" cy="100" r="46" fill="none" class="stroke-mint-accent/45 animate-ping-ring" stroke-width="1.2" style="transform-box: fill-box; transform-origin: center;"></circle>
+      </svg>
+      <svg viewBox="0 0 200 200" class="hidden lg:block pointer-events-none absolute -bottom-16 -right-16 w-80 h-80 z-0 opacity-85" aria-hidden="true">
+        <circle cx="100" cy="100" r="90" fill="none" class="stroke-light-border dark:stroke-dark-border animate-orbit-reverse" stroke-width="1.2" stroke-dasharray="3 7" style="transform-box: fill-box; transform-origin: center;"></circle>
+        <circle cx="100" cy="100" r="66" fill="none" class="stroke-mint-accent/55 animate-orbit" stroke-width="1.5" stroke-dasharray="18 28" style="transform-box: fill-box; transform-origin: center;"></circle>
+        <circle cx="100" cy="100" r="44" fill="none" class="stroke-mint-accent/40 animate-ping-ring" stroke-width="1.2" style="transform-box: fill-box; transform-origin: center;"></circle>
+      </svg>
+
+      <section id="main-boot-card" class="main-boot-card relative overflow-hidden z-10 w-full max-w-3xl rounded-xl border border-light-border dark:border-dark-border bg-light-surface-card dark:bg-dark-surface-card p-xl lg:p-3xl flex flex-col gap-xl animate-enter">
+        <span aria-hidden="true" class="card-corner pointer-events-none absolute top-3 left-3 w-3 h-3 border-t border-l border-light-border dark:border-dark-border rounded-tl-sm"></span>
+        <span aria-hidden="true" class="card-corner pointer-events-none absolute top-3 right-3 w-3 h-3 border-t border-r border-light-border dark:border-dark-border rounded-tr-sm"></span>
+        <span aria-hidden="true" class="card-corner pointer-events-none absolute bottom-3 left-3 w-3 h-3 border-b border-l border-light-border dark:border-dark-border rounded-bl-sm"></span>
+        <span aria-hidden="true" class="card-corner pointer-events-none absolute bottom-3 right-3 w-3 h-3 border-b border-r border-light-border dark:border-dark-border rounded-br-sm"></span>
+        <div class="relative z-10 flex flex-wrap items-center justify-between gap-md pb-md border-b border-light-border dark:border-dark-border">
+          <div class="flex items-center gap-sm">
+            <span class="w-2 h-2 rounded-full bg-mint-accent animate-beacon"></span>
+            <span class="font-mono text-mono-sm text-mint-deep dark:text-mint-accent" data-design-text-token="mono-sm">NEXORA</span>
+          </div>
+          <span id="boot-phase" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Ready</span>
+        </div>
+
+        <!-- Center Dual-Ring Orbital Gauge + Percentage -->
+        <div class="flex flex-col md:flex-row items-center gap-2xl">
+          <div class="gauge-interactive cursor-pointer relative w-44 h-44 shrink-0 flex items-center justify-center">
+            <svg viewBox="0 0 140 140" class="w-full h-full overflow-visible" aria-hidden="true">
+              <circle cx="70" cy="70" r="62" fill="none" class="stroke-mint-accent/40 animate-ping-ring" stroke-width="1.5" style="transform-box: fill-box; transform-origin: center;"></circle>
+              <circle cx="70" cy="70" r="60" fill="none" class="gauge-ring-outer stroke-light-border dark:stroke-dark-border animate-orbit-reverse" stroke-width="1.5" stroke-dasharray="4 6" style="transform-box: fill-box; transform-origin: center;"></circle>
+              <circle cx="70" cy="70" r="50" fill="none" class="stroke-light-border dark:stroke-dark-border" stroke-width="3"></circle>
+              <circle id="progress-ring" cx="70" cy="70" r="50" fill="none" stroke="#62E99A" stroke-width="4" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="0" transform="rotate(-90 70 70)"></circle>
+              <g class="animate-orbit" style="transform-box: fill-box; transform-origin: center;">
+                <circle cx="70" cy="20" r="4.5" fill="#62E99A"></circle>
+              </g>
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center">
+              <span id="boot-pct" class="gauge-pct font-headline text-headline-lg tabular-nums text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg">100%</span>
+              <span id="boot-status-word" class="gauge-status font-mono text-mono-sm text-mint-deep dark:text-mint-accent" data-design-text-token="mono-sm">READY</span>
+            </div>
+          </div>
+
+          <div class="flex-1 flex flex-col gap-md">
+            <h1 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="headline-md">
+              See What&#39;s Next. Before It Happens.
+            </h1>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-sm">
+              Explore job roles, compare salaries in INR, check future forecasts, and get instant career verdicts.
+            </p>
+          </div>
+        </div>
+
+        <!-- Footer Action -->
+        <div class="flex items-center justify-center pt-lg border-t border-light-border dark:border-dark-border">
+          <a href="/" class="cta-enter group relative overflow-hidden inline-flex items-center justify-center gap-sm min-w-[250px] px-3xl py-md rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-stylish-cta text-title-md transition-all duration-state-change hover:-translate-y-0.5 hover:scale-[1.03] active:scale-[0.98]" data-design-text-token="title-md">
+            <span aria-hidden="true" class="cta-shimmer pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-mint-accent/20 to-transparent"></span>
+            <span class="relative inline-flex items-baseline gap-xs">
+              <span class="font-medium tracking-wide opacity-90 transition-opacity duration-state-change group-hover:opacity-100">Enter</span>
+              <span class="font-bold tracking-widest text-mint-accent dark:text-mint-deep">NEXORA</span>
+            </span>
+            <span class="relative material-symbols-outlined text-body-md text-mint-accent dark:text-mint-deep cta-arrow" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var html = document.documentElement;
+      var themeBtn = document.getElementById('theme-toggle-btn');
+      var themeIcon = document.getElementById('theme-icon');
+      var themeLabel = document.getElementById('theme-label');
+      var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function applyTheme(isDark) {
+        html.classList.toggle('dark', isDark);
+        if (themeIcon) themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+        if (themeLabel) themeLabel.textContent = isDark ? 'Light' : 'Dark';
+        try { localStorage.setItem('nexora-theme', isDark ? 'dark' : 'light'); } catch (e) {}
+      }
+      try { if (localStorage.getItem('nexora-theme') === 'dark') applyTheme(true); } catch (e) {}
+      if (themeBtn) themeBtn.addEventListener('click', function () { applyTheme(!html.classList.contains('dark')); });
+
+      // Smooth orbital progress ring (silent, zero audio)
+      var ring = document.getElementById('progress-ring');
+      var pctEl = document.getElementById('boot-pct');
+      var phaseEl = document.getElementById('boot-phase');
+      var statusWordEl = document.getElementById('boot-status-word');
+      var raf = null;
+
+      function runBootSequence() {
+        if (raf) cancelAnimationFrame(raf);
+        var start = performance.now();
+        var duration = 1100;
+        var circumference = 314;
+        if (statusWordEl) statusWordEl.textContent = 'SYNCING';
+
+        function frame(now) {
+          var t = Math.min(1, (now - start) / duration);
+          var eased = 1 - Math.pow(1 - t, 3);
+          var pct = Math.round(eased * 100);
+          if (pctEl) pctEl.textContent = pct + '%';
+          if (ring) ring.setAttribute('stroke-dashoffset', String(Math.round(circumference * (1 - eased))));
+          if (phaseEl) phaseEl.textContent = pct < 100 ? 'Loading ' + pct + '%' : 'Ready';
+          if (t < 1) {
+            raf = requestAnimationFrame(frame);
+          } else {
+            if (statusWordEl) statusWordEl.textContent = 'READY';
+          }
+        }
+        raf = requestAnimationFrame(frame);
+      }
+
+      if (!prefersReduced) {
+        runBootSequence();
+      }
+
+      // Reset transition state if user navigates back (bfcache restore)
+      window.addEventListener('pageshow', function () {
+        isNavigating = false;
+        document.body.classList.remove('is-entering-nexora');
+        document.body.style.overflow = '';
+      });
+
+      // Single clean Enter NEXORA portal transition (silent, GPU-only)
+      var enterBtn = document.querySelector('.cta-enter');
+      var isNavigating = false;
+      if (enterBtn) {
+        enterBtn.addEventListener('click', function (e) {
+          if (prefersReduced || isNavigating) return;
+          e.preventDefault();
+          isNavigating = true;
+          var href = enterBtn.getAttribute('href') || '/';
+          document.body.classList.add('is-entering-nexora');
+          setTimeout(function () {
+            window.location.href = href;
+          }, 520);
+        });
+      }
+
+      // Subtle card spotlight hover
+      var mainCard = document.getElementById('main-boot-card');
+      if (mainCard) {
+        mainCard.addEventListener('pointermove', function (e) {
+          var rect = mainCard.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          mainCard.style.setProperty('--mx', (((e.clientX - rect.left) / rect.width) * 100).toFixed(1) + '%');
+          mainCard.style.setProperty('--my', (((e.clientY - rect.top) / rect.height) * 100).toFixed(1) + '%');
+        }, { passive: true });
+        mainCard.addEventListener('pointerleave', function () {
+          mainCard.style.setProperty('--mx', '50%');
+          mainCard.style.setProperty('--my', '50%');
+        });
+      }
+
+      // Rich interactive ambient constellation (140 nodes: full original visual effects at silky 60fps!)
+      var stageEl = document.getElementById('loading-stage');
+      var canvas = document.getElementById('ambient-field-canvas');
+      if (stageEl && canvas && canvas.getContext) {
+        var ctx = canvas.getContext('2d');
+        var nodes = [];
+        var ripples = [];
+        var pointer = { x: -9999, y: -9999, active: false };
+        var width = 0;
+        var height = 0;
+        var linkDistSq = 122 * 122;
+        var hoverDist = 220;
+        var hoverDistSq = hoverDist * hoverDist;
+
+        function initNodes() {
+          nodes = [];
+          if (width < 50 || height < 50) return;
+          var count = width < 700 ? 200 : 420;
+          for (var i = 0; i < count; i++) {
+            var bvx = (Math.random() - 0.5) * 0.72;
+            var bvy = (Math.random() - 0.5) * 0.72;
+            var mod = i % 20;
+            var tone = mod < 9 ? 'light-mint' : (mod < 15 ? 'mint' : (mod < 19 ? 'black' : 'slate'));
+            nodes.push({
+              x: Math.random() * width,
+              y: Math.random() * height,
+              vx: bvx,
+              vy: bvy,
+              bvx: bvx,
+              bvy: bvy,
+              r: 1.9 + Math.random() * 2.4,
+              phase: Math.random() * Math.PI * 2,
+              mint: tone === 'mint' || tone === 'light-mint',
+              tone: tone
+            });
+          }
+        }
+
+        function spawnRipple(x, y, dual, maxR, alpha) {
+          ripples.push({ x: x, y: y, r: 4, maxR: maxR || 150, alpha: alpha || 0.85 });
+          if (dual) {
+            ripples.push({ x: x, y: y, r: 1, maxR: (maxR || 150) * 0.68, alpha: (alpha || 0.85) * 0.72 });
+          }
+        }
+
+        function resizeCanvas() {
+          var rect = stageEl.getBoundingClientRect();
+          width = rect.width;
+          height = rect.height;
+          var dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+          canvas.width = Math.max(1, Math.floor(width * dpr));
+          canvas.height = Math.max(1, Math.floor(height * dpr));
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          initNodes();
+        }
+
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        var lastWakeTime = 0;
+        var lastWakeX = -9999;
+        var lastWakeY = -9999;
+        stageEl.addEventListener('pointermove', function (e) {
+          var rect = stageEl.getBoundingClientRect();
+          pointer.x = e.clientX - rect.left;
+          pointer.y = e.clientY - rect.top;
+          pointer.active = true;
+          if (!prefersReduced) {
+            var now = performance.now();
+            if (now - lastWakeTime > 180 && Math.hypot(pointer.x - lastWakeX, pointer.y - lastWakeY) > 34) {
+              lastWakeTime = now;
+              lastWakeX = pointer.x;
+              lastWakeY = pointer.y;
+              spawnRipple(pointer.x, pointer.y, false, 78, 0.5);
+            }
+          }
+        }, { passive: true });
+        stageEl.addEventListener('pointerleave', function () {
+          pointer.active = false;
+        }, { passive: true });
+        stageEl.addEventListener('pointerdown', function (e) {
+          if (e.target.closest('section')) return;
+          var rect = stageEl.getBoundingClientRect();
+          spawnRipple(e.clientX - rect.left, e.clientY - rect.top, true, 160, 0.88);
+        }, { passive: true });
+
+        var wavePhase = 0;
+        var fieldRaf = null;
+        function drawField() {
+          if (document.hidden || isNavigating) {
+            fieldRaf = null;
+            return;
+          }
+          ctx.clearRect(0, 0, width, height);
+          var isDark = html.classList.contains('dark');
+          var mintRgb = isDark ? '98, 233, 154' : '0, 148, 84';
+          var brightMintRgb = '98, 233, 154';
+          var blackRgb = '23, 25, 27';
+          var baseRgb = isDark ? '162, 170, 167' : '78, 84, 84';
+          if (!prefersReduced) wavePhase += 0.022;
+
+          // Flowing telemetry sine ribbons + traveling signal beads
+          for (var w = 0; w < 3; w++) {
+            ctx.beginPath();
+            var baseY = height * (0.2 + w * 0.3);
+            var amp = 18 + w * 7;
+            var freq = 0.0042 + w * 0.001;
+            for (var x = 0; x <= width; x += 22) {
+              var y = baseY + Math.sin(x * freq + wavePhase + w * 1.35) * amp;
+              if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+            }
+            ctx.strokeStyle = (w === 1) ? 'rgba(' + mintRgb + ', 0.38)' : 'rgba(' + baseRgb + ', 0.22)';
+            ctx.lineWidth = 1.4;
+            ctx.stroke();
+
+            if (!prefersReduced && width > 50) {
+              var beadX = (((wavePhase * 105 + w * (width * 0.32)) % (width + 40)) + (width + 40)) % (width + 40) - 20;
+              var beadY = baseY + Math.sin(beadX * freq + wavePhase + w * 1.35) * amp;
+              ctx.beginPath();
+              ctx.arc(beadX, beadY, 3.6, 0, Math.PI * 2);
+              ctx.fillStyle = (w === 1) ? 'rgba(' + mintRgb + ', 0.92)' : 'rgba(' + baseRgb + ', 0.72)';
+              ctx.fill();
+            }
+          }
+
+          // Rotating dual-ring pointer aura on hover
+          if (pointer.active && !prefersReduced) {
+            var auraR = 38 + Math.sin(wavePhase * 2.2) * 5;
+            ctx.beginPath();
+            ctx.arc(pointer.x, pointer.y, auraR, 0, Math.PI * 2);
+            ctx.strokeStyle = 'rgba(' + mintRgb + ', 0.52)';
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.arc(pointer.x, pointer.y, auraR * 0.56, wavePhase * 1.4, wavePhase * 1.4 + Math.PI * 1.35);
+            ctx.strokeStyle = 'rgba(' + brightMintRgb + ', 0.85)';
+            ctx.lineWidth = 1.8;
+            ctx.stroke();
+          }
+
+          for (var i = 0; i < nodes.length; i++) {
+            var n = nodes[i];
+            var hoverBoost = 0;
+            if (!prefersReduced) {
+              if (pointer.active) {
+                var dxp = n.x - pointer.x;
+                var dyp = n.y - pointer.y;
+                var dpSq = dxp * dxp + dyp * dyp;
+                if (dpSq > 1 && dpSq < hoverDistSq) {
+                  var dp = Math.sqrt(dpSq);
+                  var f = 1 - dp / hoverDist;
+                  hoverBoost = f;
+                  // Gentle swirl + repulsion like original
+                  n.vx += (dxp / dp) * f * 0.55 - (dyp / dp) * f * 0.28;
+                  n.vy += (dyp / dp) * f * 0.55 + (dxp / dp) * f * 0.28;
+                }
+              }
+              n.vx = n.vx * 0.94 + n.bvx * 0.06;
+              n.vy = n.vy * 0.94 + n.bvy * 0.06;
+              var spdSq = n.vx * n.vx + n.vy * n.vy;
+              if (spdSq > 25) {
+                var spd = Math.sqrt(spdSq);
+                n.vx = (n.vx / spd) * 5;
+                n.vy = (n.vy / spd) * 5;
+              }
+              n.x += n.vx;
+              n.y += n.vy;
+              if (n.x < 0 || n.x > width) { n.vx *= -1; n.bvx *= -1; n.x = Math.max(0, Math.min(width, n.x)); }
+              if (n.y < 0 || n.y > height) { n.vy *= -1; n.bvy *= -1; n.y = Math.max(0, Math.min(height, n.y)); }
+            }
+
+            var twinkle = prefersReduced ? 1 : (0.86 + 0.14 * Math.sin(wavePhase * 2.0 + n.phase));
+            var drawR = n.r * twinkle * (1 + hoverBoost * 1.1);
+            ctx.beginPath();
+            ctx.arc(n.x, n.y, drawR, 0, Math.PI * 2);
+            if (n.tone === 'black') {
+              ctx.fillStyle = 'rgba(' + blackRgb + ', ' + (0.88 + hoverBoost * 0.12).toFixed(2) + ')';
+              ctx.fill();
+              if (isDark) {
+                ctx.strokeStyle = 'rgba(243, 245, 244, 0.4)';
+                ctx.lineWidth = 0.85;
+                ctx.stroke();
+              }
+            } else if (n.tone === 'light-mint') {
+              ctx.fillStyle = 'rgba(' + brightMintRgb + ', ' + (0.92 + hoverBoost * 0.08).toFixed(2) + ')';
+              ctx.fill();
+            } else if (n.mint || hoverBoost > 0.18) {
+              ctx.fillStyle = 'rgba(' + (hoverBoost > 0.35 ? brightMintRgb : mintRgb) + ', ' + (0.85 + hoverBoost * 0.15).toFixed(2) + ')';
+              ctx.fill();
+            } else {
+              ctx.fillStyle = 'rgba(' + baseRgb + ', 0.72)';
+              ctx.fill();
+            }
+
+            // Glowing hover halo ring on close nodes
+            if (hoverBoost > 0.32) {
+              ctx.beginPath();
+              ctx.arc(n.x, n.y, drawR * 2.05, 0, Math.PI * 2);
+              ctx.strokeStyle = 'rgba(' + mintRgb + ', ' + ((hoverBoost - 0.32) * 0.72).toFixed(2) + ')';
+              ctx.lineWidth = 1.1;
+              ctx.stroke();
+            }
+
+            // Node-to-node constellation web lines
+            for (var j = i + 1; j < nodes.length; j++) {
+              var m = nodes[j];
+              var dx = n.x - m.x;
+              var dy = n.y - m.y;
+              var dSq = dx * dx + dy * dy;
+              if (dSq < linkDistSq) {
+                var a = (1 - Math.sqrt(dSq) / 122) * 0.34;
+                ctx.beginPath();
+                ctx.moveTo(n.x, n.y);
+                ctx.lineTo(m.x, m.y);
+                ctx.strokeStyle = 'rgba(' + (n.mint || m.mint ? mintRgb : baseRgb) + ', ' + a.toFixed(3) + ')';
+                ctx.lineWidth = 1.0;
+                ctx.stroke();
+              }
+            }
+
+            // Direct web tether lines connecting hovered cursor to nearby nodes
+            if (pointer.active && hoverBoost > 0) {
+              ctx.beginPath();
+              ctx.moveTo(n.x, n.y);
+              ctx.lineTo(pointer.x, pointer.y);
+              ctx.strokeStyle = 'rgba(' + mintRgb + ', ' + (hoverBoost * 0.7).toFixed(3) + ')';
+              ctx.lineWidth = 1.35;
+              ctx.stroke();
+            }
+          }
+
+          for (var r = ripples.length - 1; r >= 0; r--) {
+            var rp = ripples[r];
+            rp.r += 2.8;
+            rp.alpha *= 0.945;
+            ctx.beginPath();
+            ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+            ctx.strokeStyle = 'rgba(' + mintRgb + ', ' + rp.alpha.toFixed(3) + ')';
+            ctx.lineWidth = 1.9;
+            ctx.stroke();
+            if (rp.alpha < 0.03 || rp.r >= rp.maxR) ripples.splice(r, 1);
+          }
+
+          if (!prefersReduced) fieldRaf = requestAnimationFrame(drawField);
+        }
+
+        document.addEventListener('visibilitychange', function () {
+          if (!document.hidden && !fieldRaf && !isNavigating && !prefersReduced) {
+            fieldRaf = requestAnimationFrame(drawField);
+          }
+        });
+        drawField();
+      }
+    })();
+  </script>
+</body></html>

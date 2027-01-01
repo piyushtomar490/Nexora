@@ -1,0 +1,298 @@
+﻿<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXORA — 404 Signal Lost</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'mint-accent': '#62E99A',
+        'on-mint-accent': '#00210F',
+        'mint-tint': '#C2FFD2',
+        'on-mint-tint': '#00210F',
+        'mint-deep': '#006D3D',
+        'danger': '#BA1A1A',
+        'on-danger': '#FFFFFF',
+        'danger-tint': '#FFDAD6',
+        'on-danger-tint': '#410002',
+        'light-surface': '#F4F5F5',
+        'light-on-surface': '#17191B',
+        'light-surface-card': '#FFFFFF',
+        'light-on-surface-card': '#17191B',
+        'light-surface-subtle': '#F0F1F1',
+        'light-on-surface-subtle': '#17191B',
+        'light-border': '#E7E9E9',
+        'light-primary': '#17191B',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#F0F1F1',
+        'light-on-secondary': '#17191B',
+        'light-on-surface-variant': '#5C5F5F',
+        'light-muted': '#929797',
+        'light-contrast-card': '#17191B',
+        'light-on-contrast-card': '#F3F5F4',
+        'dark-surface': '#101313',
+        'dark-on-surface': '#F3F5F4',
+        'dark-surface-card': '#1B2020',
+        'dark-on-surface-card': '#F3F5F4',
+        'dark-surface-subtle': '#222828',
+        'dark-on-surface-subtle': '#F3F5F4',
+        'dark-border': '#303836',
+        'dark-primary': '#F3F5F4',
+        'dark-on-primary': '#101313',
+        'dark-secondary': '#27332A',
+        'dark-on-secondary': '#F3F5F4',
+        'dark-on-surface-variant': '#A2AAA7',
+        'dark-muted': '#A2AAA7',
+        'dark-contrast-card': '#101313',
+        'dark-on-contrast-card': '#F3F5F4',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+        'section': '40px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-1.2px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.8px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'card-enter': '280ms',
+        'chart-draw': '600ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-enter': '0ms',
+        'chart-draw': '80ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'card-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'chart-draw': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes nexoraEnter {
+      from { opacity: 0.96; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulseBeacon {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.45; }
+    }
+    @keyframes signalDraw {
+      0% { stroke-dashoffset: 900; }
+      100% { stroke-dashoffset: 0; }
+    }
+    @keyframes sweepLine {
+      0% { transform: translateX(-100%); opacity: 0; }
+      20% { opacity: 0.85; }
+      80% { opacity: 0.85; }
+      100% { transform: translateX(420%); opacity: 0; }
+    }
+    @keyframes floatGlyph {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+    .animate-enter { animation: nexoraEnter 380ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+    .animate-beacon { animation: pulseBeacon 2.2s ease-in-out infinite; }
+    .animate-signal { stroke-dasharray: 900; animation: signalDraw 1.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    .animate-sweep { animation: sweepLine 2.8s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+    .animate-float { animation: floatGlyph 3.4s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-enter, .animate-beacon, .animate-signal, .animate-sweep, .animate-float {
+        animation: none !important; opacity: 1 !important; transform: none !important; stroke-dashoffset: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-mint-accent selection:text-on-mint-accent transition-colors duration-state-change">
+
+  <div class="min-h-[1024px] flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top Bar -->
+    <header class="sticky top-0 z-30 bg-light-surface dark:bg-dark-surface border-b border-light-border dark:border-dark-border transition-colors duration-state-change">
+      <div class="max-w-[1320px] mx-auto px-lg lg:px-2xl h-16 flex items-center justify-between gap-lg">
+        <a href="/" class="flex items-center gap-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint-accent rounded">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="shrink-0">
+            <rect x="2" y="2" width="20" height="20" rx="5" class="fill-light-primary dark:fill-dark-primary"></rect>
+            <path d="M7.5 16.5V7.5L13.5 13.5V7.5" stroke="#62E99A" stroke-width="2" stroke-linecap="square"></path>
+            <circle cx="16.5" cy="15.5" r="1.5" fill="#62E99A"></circle>
+          </svg>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md tracking-tight leading-none" data-design-text-token="title-md">NEXORA</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant leading-none mt-xs" data-design-text-token="label-sm">See What&#39;s Next.</span>
+          </div>
+        </a>
+
+        <div class="flex items-center gap-sm shrink-0">
+          <span class="hidden sm:inline-flex items-center gap-xs px-md py-xs rounded-full bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-beacon absolute inline-flex h-full w-full rounded-full bg-danger"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-danger"></span>
+            </span>
+            HTTP 404 · Page Not Found
+          </span>
+          <button id="theme-toggle-btn" type="button" aria-label="Switch color theme" class="inline-flex items-center justify-center gap-xs h-9 px-md rounded-full bg-light-surface-card dark:bg-dark-surface-card text-light-on-surface dark:text-dark-on-surface border border-light-border dark:border-dark-border transition-colors duration-state-change hover:border-mint-accent">
+            <span id="theme-icon" class="material-symbols-outlined text-body-md" aria-hidden="true">dark_mode</span>
+            <span id="theme-label" class="font-label text-label-sm" data-design-text-token="label-sm">Dark</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Full-Page 404 Stage -->
+    <main class="flex-1 w-full px-sm lg:px-lg py-md flex items-stretch">
+      <section class="w-full flex-1 rounded-xl border border-light-border dark:border-dark-border bg-light-surface-card dark:bg-dark-surface-card p-xl lg:p-3xl flex flex-col justify-between gap-2xl animate-enter">
+        <div class="flex flex-wrap items-center justify-between gap-md pb-md border-b border-light-border dark:border-dark-border">
+          <span class="font-mono text-mono-sm text-mint-deep dark:text-mint-accent" data-design-text-token="mono-sm">TELEMETRY INTERRUPT · ROUTE 404</span>
+          <span id="scan-status" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Signal Status: Standby</span>
+        </div>
+
+        <!-- Enlarged Full-Width 404 Error Box -->
+        <div class="w-full flex-1 rounded-xl border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface p-xl lg:p-3xl flex flex-col justify-center gap-xl">
+          <div class="inline-flex items-center gap-sm self-start px-md py-xs rounded-full bg-danger-tint text-on-danger-tint font-label text-label-sm" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">sensors_off</span>
+            <span>Endpoint Not Found</span>
+          </div>
+
+          <div class="flex items-baseline gap-lg">
+            <span class="animate-float font-display text-display-lg-mobile md:text-display-lg md:scale-125 md:origin-left tabular-nums tracking-tight text-light-on-surface dark:text-dark-on-surface" data-design-text-token="display-lg">404</span>
+            <span id="blocked-route-label" class="font-mono text-mono-sm text-danger dark:text-danger-tint md:pl-lg" data-design-text-token="mono-sm">/ route_not_found</span>
+          </div>
+
+          <h1 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="headline-lg">
+            Not all who wander are lost—but this page definitely is.
+          </h1>
+
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-md">
+            The route you followed doesn&#39;t point to an active NEXORA destination. Search a live section below (like <span class="font-mono text-mono-sm text-mint-deep dark:text-mint-accent">roles</span>, <span class="font-mono text-mono-sm text-mint-deep dark:text-mint-accent">compare</span>, or <span class="font-mono text-mono-sm text-mint-deep dark:text-mint-accent">security</span>) or return to the explorer.
+          </p>
+
+          <!-- Interactive Route / Search Bar -->
+          <form id="route-search-form" class="flex items-center gap-xs w-full max-w-[720px] rounded-full border border-light-border dark:border-dark-border bg-light-surface-card dark:bg-dark-surface-card p-xs focus-within:border-mint-accent transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant pl-sm" aria-hidden="true">search</span>
+            <input id="route-search-input" type="text" aria-label="Search page" placeholder="Search roles, compare, trends, security..." class="flex-1 min-w-0 bg-transparent border-0 focus:ring-0 font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface placeholder:text-light-muted dark:placeholder:text-dark-muted py-xs">
+            <button type="submit" class="inline-flex items-center gap-xs px-lg py-xs rounded-full bg-mint-accent text-on-mint-accent font-label text-label-sm transition-transform duration-state-change active:scale-95" data-design-text-token="label-sm">
+              <span>Go</span>
+            </button>
+          </form>
+
+          <div class="flex flex-wrap items-center gap-sm pt-xs">
+            <a href="/" class="inline-flex items-center gap-xs px-lg py-sm rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md transition-transform duration-state-change hover:-translate-y-0.5" data-design-text-token="label-md">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_back</span>
+              <span>Return to Explorer</span>
+            </a>
+            <button id="rescan-btn" type="button" class="inline-flex items-center gap-xs px-lg py-sm rounded-full bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border hover:border-mint-accent font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+              <span class="material-symbols-outlined text-body-md text-mint-deep dark:text-mint-accent" aria-hidden="true">radar</span>
+              <span>Re-scan Signal</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var html = document.documentElement;
+      var themeBtn = document.getElementById('theme-toggle-btn');
+      var themeIcon = document.getElementById('theme-icon');
+      var themeLabel = document.getElementById('theme-label');
+      function applyTheme(isDark) {
+        html.classList.toggle('dark', isDark);
+        themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+        themeLabel.textContent = isDark ? 'Light' : 'Dark';
+        try { localStorage.setItem('nexora-theme', isDark ? 'dark' : 'light'); } catch (e) {}
+      }
+      try { if (localStorage.getItem('nexora-theme') === 'dark') applyTheme(true); } catch (e) {}
+      themeBtn.addEventListener('click', function () { applyTheme(!html.classList.contains('dark')); });
+
+      var rescanBtn = document.getElementById('rescan-btn');
+      var scanStatus = document.getElementById('scan-status');
+      var scanCount = 0;
+
+      if (rescanBtn) {
+        rescanBtn.addEventListener('click', function () {
+          scanCount += 1;
+          if (scanStatus) scanStatus.textContent = 'Signal Status: Sweep #' + scanCount + ' complete';
+        });
+      }
+
+      var searchForm = document.getElementById('route-search-form');
+      var searchInput = document.getElementById('route-search-input');
+      var blockedLabel = document.getElementById('blocked-route-label');
+      var validRoutes = {
+        roles: '/#roles-stage',
+        compare: '/#compare-page',
+        trends: '/#forecast-story',
+        skills: '/#skills-engineering',
+        industries: '/#sector-career',
+        reports: '/#reports-about',
+        security: '/#reports-about',
+        loading: '/loading.html'
+      };
+
+      if (searchForm && searchInput) {
+        searchForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var raw = (searchInput.value || '').trim().replace(/^\/+/, '').toLowerCase();
+          if (Object.prototype.hasOwnProperty.call(validRoutes, raw)) {
+            window.location.href = validRoutes[raw];
+            return;
+          }
+          var displayPath = '/' + (raw || 'index.html');
+          if (blockedLabel) blockedLabel.textContent = displayPath;
+          scanCount += 1;
+          if (scanStatus) scanStatus.textContent = 'Blocked Route: ' + displayPath + ' (404)';
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

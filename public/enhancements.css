@@ -1,0 +1,190 @@
+/* Non-intrusive enhancements for interactive data features.
+ * Does NOT alter or override any original Stitch keyframe or animation class. */
+
+.nx-tooltip {
+  position: absolute;
+  pointer-events: none;
+  z-index: 40;
+  transform: translate(-50%, -115%);
+  white-space: nowrap;
+  transition: opacity 120ms ease;
+}
+
+.nx-spin {
+  animation: orbitSpin 0.9s linear infinite;
+}
+
+.nx-prov-live {
+  background: rgba(98, 233, 154, 0.22);
+  color: #004e2b;
+  border: 1px solid rgba(98, 233, 154, 0.65);
+}
+.dark .nx-prov-live {
+  background: rgba(98, 233, 154, 0.16);
+  color: #62E99A;
+  border-color: rgba(98, 233, 154, 0.45);
+}
+
+.nx-prov-forecast {
+  background: rgba(98, 233, 154, 0.1);
+  color: #006D3D;
+  border: 1px dashed rgba(0, 109, 61, 0.55);
+}
+.dark .nx-prov-forecast {
+  background: rgba(98, 233, 154, 0.08);
+  color: #C2FFD2;
+  border-color: rgba(98, 233, 154, 0.5);
+}
+
+.nx-prov-historical {
+  background: rgba(23, 25, 27, 0.08);
+  color: #17191B;
+  border: 1px solid rgba(23, 25, 27, 0.2);
+}
+.dark .nx-prov-historical {
+  background: rgba(243, 245, 244, 0.1);
+  color: #F3F5F4;
+  border-color: rgba(243, 245, 244, 0.25);
+}
+
+.nx-prov-demo {
+  background: transparent;
+  color: #5C5F5F;
+  border: 1px solid #E7E9E9;
+}
+.dark .nx-prov-demo {
+  color: #A2AAA7;
+  border-color: #303836;
+}
+
+.nx-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(16, 19, 19, 0.56);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.nx-modal-panel {
+  max-height: 88vh;
+  overflow-y: auto;
+  width: 100%;
+  max-width: 720px;
+}
+
+.nx-chart-crosshair {
+  stroke: rgba(98, 233, 154, 0.7);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+
+/* iOS-style liquid bubble side rail & silky smooth scroll feel */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-bottom: 3rem;
+}
+
+main#top {
+  padding-bottom: 6rem !important;
+}
+
+#reports-about {
+  margin-bottom: 2rem;
+}
+
+#card-rail-nav {
+  backdrop-filter: blur(18px) saturate(170%);
+  -webkit-backdrop-filter: blur(18px) saturate(170%);
+  box-shadow:
+    0 12px 32px rgba(16, 19, 19, 0.12),
+    0 2px 8px rgba(16, 19, 19, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  transition:
+    transform 340ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 240ms ease;
+}
+.dark #card-rail-nav {
+  box-shadow:
+    0 14px 36px rgba(0, 0, 0, 0.45),
+    0 2px 10px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+#card-rail-nav:hover {
+  transform: translateY(-50%) scale(1.025);
+  border-color: rgba(98, 233, 154, 0.55);
+}
+#card-rail-nav.is-scrubbing {
+  transform: translateY(-50%) scale(1.06);
+  box-shadow:
+    0 18px 42px rgba(98, 233, 154, 0.22),
+    0 4px 14px rgba(16, 19, 19, 0.16);
+}
+#card-rail-nav .rail-dot {
+  transition:
+    transform 360ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    background-color 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 240ms ease,
+    box-shadow 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+#card-rail-nav .rail-dot:hover {
+  transform: scale(1.22);
+}
+#card-rail-nav .rail-dot[aria-current="true"] {
+  transform: scale(1.14);
+  box-shadow: 0 6px 16px rgba(98, 233, 154, 0.38);
+}
+#card-rail-nav.is-scrubbing .rail-dot[aria-current="true"] {
+  transform: scale(1.28);
+  box-shadow: 0 8px 22px rgba(98, 233, 154, 0.5);
+}
+#card-rail-nav .rail-tooltip {
+  transition:
+    opacity 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.page-card {
+  will-change: transform;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), border-color 240ms ease;
+}
+
+/* Smooth cinematic zoom-in arrival when entering the main website */
+@keyframes nxMainZoomIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.91) translateY(14px);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.008) translateY(-2px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+html:not(.nx-intro-pending) #page-1 {
+  animation: nxMainZoomIn 780ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  transform-origin: center top;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nx-spin { animation: none !important; }
+  html { scroll-behavior: auto !important; }
+  #card-rail-nav, #card-rail-nav .rail-dot, #card-rail-nav .rail-tooltip, .page-card {
+    transition: none !important;
+  }
+  html:not(.nx-intro-pending) #page-1 {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
