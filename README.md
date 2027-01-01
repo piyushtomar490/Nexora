@@ -29,6 +29,7 @@ Open `http://127.0.0.1:3000`.
 - `npm run refresh` — Manually runs the public API data pipeline from the CLI and updates `data/nexora.db`.
 - `npm test` — Runs unit tests (`tests/forecasting.test.js`) and full HTTP integration tests (`tests/api.test.js`).
 
+
 ### Environment Variables
 
 - `PORT` (default `3000`)
@@ -37,6 +38,7 @@ Open `http://127.0.0.1:3000`.
 - `NEXORA_REFRESH_INTERVAL_MS` (default `21600000` = 6 hours)
 - `NEXORA_FETCH_TIMEOUT_MS` (default `7000`)
 - `NEXORA_SKIP_STARTUP_REFRESH` (set `1` to skip background fetch on boot)
+
 
 ## Public API Endpoints
 
